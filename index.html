@@ -555,10 +555,10 @@ const HIST={
   2023:[0.8,-0.1,1.1,0.3,0.1,-0.2,0.4,0.1,0.7,0.4,0.7,-0.5],
   2024:[0.7,0.6,0.4,0.5,0.3,-0.1,0.7,0.3,0.1,1.0,0.2,-0.2],
   2025:[1.1,0.4,0.5,0.2,0.2,-0.4,0.9,0.0,0.4,0.0,0.3,-0.2],
-  2026:[0.4,0.0,1.0,1.3,0.2,0.0,0.1,0.6,0.4,0.5,0.6,0.0],
+  2026:[0.4,0.0,1.0,1.3,0.2,0.0,0.1,0.6,0.4,0.5,0.6,-0.16],
   2027:[0.3,0.2,0.6,0.3,0.3,0.1,0.4,0.2,0.4,0.3,-0.1,0.5]
 };
-const HIST_TOT={2017:2.3,2018:2.6,2019:3.0,2020:3.0,2021:7.2,2022:12.8,2023:3.9,2024:4.5,2025:3.5,2026:5.0,2027:3.5}   // 2026 = acumulado INE a nov (índices: 5,04%) × proyección dic (0,0%); 2027 = Excel Comité IPC & UF;
+const HIST_TOT={2017:2.3,2018:2.6,2019:3.0,2020:3.0,2021:7.2,2022:12.8,2023:3.9,2024:4.5,2025:3.5,2026:4.9,2027:3.5}   // 2026 = acumulado INE a nov (índices: 5,043%) × proyección dic (-0,16%) = 4,87%; 2027 = Excel Comité IPC & UF;
 const HIST_AVG={lab:'Prom. 2010/2020',m:[0.3,0.3,0.4,0.2,0.2,0.1,0.3,0.2,0.4,0.5,0.0,0.1],tot:3.1};
 
 /* Textos de la página 2 del boletín INE (fuente A), literales. dir: 'up' | 'down'. */
@@ -1450,7 +1450,7 @@ function canRender(){
   const head=canHead(false);
   const tot=`<tr class="tot"><td class="nm" style="padding-left:24px">IPC general</td><td>${fmt(s('p'),2)}</td>`+
     `<td>${fmt(CAN_IPC.vm,1)}</td><td>${fmt(CAN_IPC.v12,1)}</td><td>${fmt(CAN_IPC.va,1)}</td>`+
-    `<td class="ap">${fmt(s('im'),3)}</td><td class="ap">${fmt(s('i12'),3)}</td><td class="ap">${fmt(s('ia'),3)}</td></tr>`;
+    `<td class="ap">${fmt(s('im'),1)}</td><td class="ap">${fmt(s('i12'),1)}</td><td class="ap">${fmt(s('ia'),1)}</td></tr>`;
   document.getElementById('canT').innerHTML=head+'<tbody>'+(cnt?body:`<tr><td colspan="9" class="can-empty">No hay ítems que coincidan con “${escH(C.q)}”.</td></tr>`)+tot+'</tbody>';
   canNote();
 }
@@ -1470,7 +1470,7 @@ function canRenderProd(){
     CAN_COLS.map(([k,,d,g])=>`<td class="${g==='a'?'ap':''}${n[k]<0?' neg':''}">${fmt(n[k],d)}</td>`).join('')+`</tr>`).join('');
   const tot=`<tr class="tot"><td class="nm" style="padding-left:12px">IPC general</td><td class="dv">${C.prods.length} productos</td><td>${fmt(s('p'),2)}</td>`+
     `<td>${fmt(CAN_IPC.vm,1)}</td><td>${fmt(CAN_IPC.v12,1)}</td><td>${fmt(CAN_IPC.va,1)}</td>`+
-    `<td class="ap">${fmt(s('im'),3)}</td><td class="ap">${fmt(s('i12'),3)}</td><td class="ap">${fmt(s('ia'),3)}</td></tr>`;
+    `<td class="ap">${fmt(s('im'),1)}</td><td class="ap">${fmt(s('i12'),1)}</td><td class="ap">${fmt(s('ia'),1)}</td></tr>`;
   document.getElementById('canT').innerHTML=canHead(true)+'<tbody>'+(a.length?body:`<tr><td colspan="10" class="can-empty">No hay productos que coincidan con “${escH(C.q)}”.</td></tr>`)+tot+'</tbody>';
   canNote();
 }
@@ -1525,10 +1525,10 @@ function canCharts(){
   hbars('cgVm',rows('vm',CAN_IPC.vm),1); hbars('cgVa',rows('va',CAN_IPC.va),1);
   hbars('cgIm',rows('im',null),3); hbars('cgIa',rows('ia',null),3);
   const s=k=>CAN.roots.reduce((a,n)=>a+n[k],0);
-  document.getElementById('cgImT').textContent='Mensual (pp) · suman '+fmt(s('im'),2)+' ≈ IPC '+pct(CAN_IPC.vm);
+  document.getElementById('cgImT').textContent='Mensual (pp) · suman '+fmt(s('im'),1)+' pp = IPC '+pct(CAN_IPC.vm);
   const per='enero a '+CAN_IPC.mes.split(' ')[0].toLowerCase();
   document.getElementById('cgVaT').textContent='Acumulado del año (%) · '+per;
-  document.getElementById('cgIaT').textContent='Acumulado del año (pp) · '+per+' · suman '+fmt(s('ia'),2)+' ≈ IPC '+pct(CAN_IPC.va);
+  document.getElementById('cgIaT').textContent='Acumulado del año (pp) · '+per+' · suman '+fmt(s('ia'),1)+' pp = IPC '+pct(CAN_IPC.va);
 }
 (function(){
   document.getElementById('canSub').textContent='Datos a '+CAN_IPC.mes.toLowerCase()+' · Fuente: INE.';
