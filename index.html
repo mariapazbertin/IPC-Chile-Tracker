@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Tracker IPC</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
 <body style="background:#f5f5f5;min-height:100vh;display:flex;justify-content:center;padding:2rem 1rem;zoom:1.1">
 <div style="max-width:1000px;width:100%;background:#fff;border-radius:10px;padding:2rem 1.5rem 2.5rem;box-shadow:0 1px 4px rgba(0,0,0,.08)">
@@ -122,6 +121,14 @@
 .charts>div{min-width:0}
 .charts>.wide{grid-column:1/-1}
 .charts>.pair{margin-top:22px}
+.sv{width:100%;min-height:250px}
+.sv svg{display:block;overflow:visible}
+.sv text{font-size:10.5px;font-weight:400}
+.sv text.sx{fill:#5D7082}
+.sv text.sv{font-weight:700;font-size:11px}
+.lg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin:2px 0 6px}
+.lgi{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:#000;font-weight:400}
+.lgi i{display:inline-block;width:9px;height:9px}
 .ch-t{font-size:10px;font-weight:700;color:#000;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
 .ch-s{font-size:10px;color:var(--sl);font-weight:300;margin-bottom:6px}
 .cv{position:relative;height:286px;zoom:0.909091}/* anula el zoom 1.1 del body: gráficos nítidos */
@@ -159,6 +166,103 @@
 .btn-pdf{display:inline-flex;align-items:center;gap:5px;margin-top:5px;padding:4px 12px;font-size:11px;font-weight:300;font-family:'Aller',sans-serif;border:1px solid #B3D88C;border-radius:4px;background:transparent;color:#5D7082;cursor:pointer;transition:all .15s}
 .btn-pdf:hover{background:#E1F1D3;color:#000}
 .btn-pdf:disabled{cursor:wait;opacity:.6}
+
+/* Canasta IPC (panel de consulta; no entra al PDF) */
+.modal-box.can-box{max-width:1080px;width:96%;padding:24px 24px 20px}
+.can-help{border:1px solid var(--gr4);border-radius:6px;background:#FAFAFA;margin:0 0 14px}
+.can-help summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--sl);padding:9px 12px;list-style:none}
+.can-help summary::-webkit-details-marker{display:none}
+.can-help summary::before{content:'▸ ';color:var(--g)}
+.can-help[open] summary::before{content:'▾ '}
+.can-help-body{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;padding:2px 14px 14px}
+.can-help-body div{font-size:11.5px;line-height:1.5;font-weight:300;color:#000}
+.can-help-body b{font-weight:700}
+.can-help-body .ex{color:var(--sl);font-style:italic}
+.ch-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+.ch-foot .cnote{margin-top:0}
+.cg{border:1px solid var(--gr4);border-radius:6px;padding:12px 14px 6px;margin-bottom:14px}
+.cg-row{font-size:12px;font-weight:700;color:#000;margin:2px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--gr4)}
+.cg-row span{font-weight:300;color:var(--sl);font-size:11px}
+.cg-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 22px;margin-bottom:12px}
+.cg-g>div{min-width:0}
+.cg-g+.cg-row{margin-top:30px}
+.hb{display:grid;grid-template-columns:200px minmax(0,1fr);row-gap:3px;padding:4px 0 2px}
+.hb .hn{font-size:10.5px;font-weight:400;color:#000;text-align:right;padding-right:10px;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .hn.ipc{font-weight:700}
+.hb .ht{position:relative;height:19px}
+.hb .hg{position:absolute;top:-3px;bottom:-3px;width:1px;background:#EFEFEF}
+.hb .hz{position:absolute;top:-3px;bottom:-3px;width:1px;background:#BFBFBF;z-index:1}
+.hb .hbar{position:absolute;top:3px;height:13px}
+.hb .hv{position:absolute;top:0;font-size:10.5px;font-weight:400;color:#000;line-height:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hb .hax{position:relative;height:16px;font-size:9.5px;color:var(--sl)}
+.hb .hax span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+@media (max-width:760px){.cg-g{grid-template-columns:1fr}}
+.can-tools{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.can-tools input{flex:1;min-width:200px;font-size:12px;padding:7px 10px;border:1px solid var(--gr3);border-radius:5px;font-weight:300}
+.can-tools input:focus,.sim-row input:focus{outline:2px solid var(--g2);border-color:var(--g)}
+.can-btn{font-size:11.5px;font-weight:300;padding:6px 12px;border:1px solid var(--gr3);border-radius:5px;background:#fff;color:var(--sl);cursor:pointer}
+.can-btn:hover{background:var(--gr4);color:#000}
+.can-seg{display:inline-flex;border:1px solid var(--gr3);border-radius:5px;overflow:hidden}
+.can-seg button{font-size:11.5px;font-weight:300;padding:6px 12px;border:none;background:#fff;color:var(--sl);cursor:pointer}
+.can-seg button+button{border-left:1px solid var(--gr3)}
+.can-seg button.on{background:var(--sl);color:#fff;font-weight:700}
+.can-box.vp .tree-only{display:none}
+.can-t col.c-d{width:220px}
+.can-t td.dv{text-align:left;color:var(--sl);font-size:10.5px;white-space:normal;line-height:1.25;padding-right:8px}
+.can-t thead tr.h th.dvh{text-align:left}
+.can-wrap{max-height:56vh;overflow:auto;border:1px solid var(--gr4);border-radius:6px}
+.can-t{border-collapse:collapse;width:100%;min-width:960px;table-layout:fixed}
+.can-t col.c-n{width:auto}
+.can-t col.c-v{width:76px}
+.can-t thead th{position:sticky;background:#fff;z-index:2;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#000;padding:6px 4px;text-align:center;line-height:1.2}
+.can-t thead tr.g th{top:0;border-bottom:1px solid var(--gr4);color:var(--sl);font-weight:300}
+.can-t thead tr.g th.gp{background:#F3F3F3}
+.can-t thead tr.h th{top:25px;border-bottom:1px solid var(--gr3);cursor:pointer;user-select:none}
+.can-t thead tr.h th:hover{color:var(--g)}
+.can-t thead tr.h th.nm{text-align:left;padding-left:10px}
+.can-t thead .ar{color:var(--g);font-size:9px}
+.can-t td{font-size:11.5px;font-weight:300;padding:5px 4px;text-align:center;white-space:nowrap;border-bottom:1px solid #F0F0F0;font-variant-numeric:tabular-nums}
+.can-t td.ap{background:#FAFAFA}
+.can-t td.nm{text-align:left;white-space:normal;line-height:1.3;padding-right:8px}
+.can-t td.neg{color:var(--c)}
+.can-t tr.l1 td{border-top:1px solid var(--gr4)}
+.can-t tr.l1 td.nm{font-weight:700}
+.can-t tr.l1 td.nm{color:#000}
+.can-t tr.l4 td.nm{color:#333}
+.can-t tbody tr:hover td{box-shadow:inset 0 0 0 999px rgba(93,112,130,.07)}
+.can-t tr.tot td{font-weight:700;border-top:1.5px solid var(--gr3);background:#F3F3F3;position:sticky;bottom:0}
+.can-k{display:inline-block;width:16px;margin-right:2px;border:none;background:none;color:var(--g);font-size:11px;cursor:pointer;padding:0;text-align:center}
+.can-k.x{cursor:default;color:transparent}
+.can-lv{display:inline-block;font-size:8.5px;color:var(--gr3);margin-left:6px;font-weight:300;text-transform:uppercase;letter-spacing:.05em}
+.can-note{font-size:10.5px;color:var(--sl);font-style:italic;font-weight:300;margin-top:6px;line-height:1.45}
+.can-empty{padding:16px;text-align:center;font-size:12px;color:var(--sl)}
+.sim{margin-top:16px;border:1px solid #D9EBC8;background:var(--g5);border-radius:6px;padding:12px 14px}
+.sim-t{font-size:12px;font-weight:700;color:#000;margin-bottom:2px}
+.sim-s{font-size:11px;color:var(--sl);font-weight:300;margin-bottom:10px;line-height:1.45}
+.sim-t2{border-collapse:collapse;width:100%;background:#fff;border:1px solid #D9EBC8;border-radius:6px}
+.sim-t2 th{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--sl);padding:7px 10px;text-align:center;border-bottom:1px solid #D9EBC8}
+.sim-t2 th:first-child,.sim-t2 td:first-child{text-align:left}
+.sim-t2 td{font-size:11.5px;font-weight:300;padding:4px 10px;text-align:center;border-bottom:1px solid #F0F0F0;font-variant-numeric:tabular-nums}
+.sim-t2 td.in{background:var(--g5);width:150px}
+.sim-t2 input{width:90px;font-size:12px;padding:4px 7px;border:1px solid var(--gr3);border-radius:4px;text-align:center;font-weight:300;background:#fff}
+.sim-t2 input:focus{outline:2px solid var(--g2);border-color:var(--g)}
+.sim-t2 td.neg{color:var(--c)}
+.sim-t2 tr.tot td{font-weight:700;border-top:1.5px solid #D9EBC8;border-bottom:none;font-size:12.5px;padding:8px 10px}
+.sim-row{display:grid;grid-template-columns:minmax(0,1fr) 110px 150px 170px 26px;gap:8px;align-items:center;margin-bottom:6px}
+.sim-row input{font-size:12px;padding:6px 9px;border:1px solid var(--gr3);border-radius:5px;font-weight:300;background:#fff;width:100%}
+.sim-row .o{font-size:11.5px;color:#000;text-align:right;font-variant-numeric:tabular-nums}
+.sim-row .o span{color:var(--sl)}
+.sim-row .rm{border:none;background:none;color:var(--sl);cursor:pointer;font-size:14px}
+.sim-head{font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--sl);margin-bottom:4px}
+.sim-head .o{text-align:right}
+.sim-tot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #D9EBC8;margin-top:8px;padding-top:8px;font-size:12.5px}
+.sim-tot b{font-size:15px}
+@media (max-width:760px){
+  .can-help-body{grid-template-columns:1fr}
+  .sim-row{grid-template-columns:1fr 90px 26px}
+  .sim-row .o{grid-column:1/3;text-align:left}
+  .sim-head{display:none}
+}
 
 @media (max-width:760px){
   .tr{flex-direction:column}
@@ -228,7 +332,7 @@
       <span class="wh-sub">Periodicidad: Mensual</span>
       <span class="wh-sub" id="hdrUpd"></span>
       <span class="wh-sub">Fuente: <a href="https://www.ine.gob.cl" target="_blank" style="color:#969696;text-decoration:none">INE</a>, RiskAmerica</span>
-      <button class="btn-pdf" id="btnPdf" onclick="genPdf()"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>PDF</button>
+      <div style="display:flex;gap:6px"><button class="btn-pdf" id="btnPdf" onclick="genPdf()"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>PDF</button><button class="btn-pdf" onclick="canOpen()"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h9a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/></svg>Canasta IPC</button></div>
     </div>
   </div>
   <div class="mes-lbl" id="hdrMes"></div>
@@ -263,12 +367,12 @@
     <!-- 5. Gráficos (sin título general) -->
     <div class="sec">
       <div class="charts">
-        <div><div class="ch-t">IPC mensual y en 12 meses</div><div class="ch-s" id="sMensual"></div><div class="cv"><canvas id="cMensual"></canvas></div></div>
-        <div><div class="ch-t">IPC acumulado</div><div class="ch-s" id="sAcum"></div><div class="cv"><canvas id="cAcum"></canvas></div></div>
-        <div class="pair"><div class="ch-t" id="tContrib">Contribución por división</div><div class="ch-s" id="sContrib"></div><div class="cv tall"><canvas id="cContrib"></canvas></div></div>
-        <div class="pair"><div class="ch-t">Variación acumulada por división</div><div class="ch-s" id="sAcumDiv"></div><div class="cv tall"><canvas id="cAcumDiv"></canvas></div></div>
+        <div><div class="ch-t">IPC mensual y en 12 meses</div><div class="ch-s" id="sMensual"></div><div class="lg" id="lgMensual"></div><div class="sv" id="cMensual"></div></div>
+        <div><div class="ch-t">IPC acumulado</div><div class="ch-s" id="sAcum"></div><div class="lg" id="lgAcum"></div><div class="sv" id="cAcum"></div></div>
+        <div class="pair"><div class="ch-t" id="tContrib">Contribución por división</div><div class="ch-s" id="sContrib"></div><div class="hb" id="cContrib"></div></div>
+        <div class="pair"><div class="ch-t">Variación acumulada por división</div><div class="ch-s" id="sAcumDiv"></div><div class="hb" id="cAcumDiv"></div></div>
       </div>
-      <div class="cnote">Fuente: INE, RiskAmerica.</div>
+      <div class="ch-foot"><div class="cnote">Fuente: INE, RiskAmerica.</div><button class="btn-pdf" onclick="divOpen()"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15h4M7 11h8M7 7h11"/></svg>Ver variación y aporte por división</button></div>
     </div>
 
     <!-- 6. Divisiones y productos (texto del boletín INE, página 2) -->
@@ -280,7 +384,54 @@
 
     <a class="pdfbtn" href="https://www.ine.gob.cl" target="_blank"><span class="picon">📄</span> <span id="lnkTxt"></span></a>
     <div style="text-align:right;padding:16px 0 4px">
+      <button class="btn-manual" onclick="canOpen()" style="margin-right:6px">Canasta IPC</button>
       <button class="btn-manual" onclick="document.getElementById('updateModal').classList.add('open')">Manual de Actualización</button>
+    </div>
+  </div>
+
+  <!-- ====================== CANASTA IPC (consulta; no entra al PDF) ====================== -->
+  <div class="modal-overlay" id="canModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-box can-box">
+      <button class="modal-close" onclick="document.getElementById('canModal').classList.remove('open')">✕</button>
+      <div class="modal-title">Canasta IPC</div>
+      <div class="modal-sub" id="canSub"></div>
+
+
+      <div class="can-tools">
+        <input id="canQ" type="search" placeholder="Buscar ítem (ej.: gasolina, arriendo, pan)" oninput="canSearch(this.value)">
+        <button class="can-btn" onclick="canExpandAll(true)">Abrir todo</button>
+        <button class="can-btn" onclick="canExpandAll(false)">Cerrar todo</button>
+      </div>
+      <div class="can-wrap"><table class="can-t" id="canT"></table></div>
+
+      <div class="sim">
+        <div class="sim-t">Simulador: ¿cuánto movería el IPC del próximo mes?</div>
+        <div class="sim-s">Escribe en la columna verde cuánto crees que subirá (o bajará) el precio de una o más divisiones el próximo mes. La tabla multiplica esa variación por su ponderación en la canasta y te dice cuánto se movería el IPC total. Las divisiones que dejes vacías cuentan como 0%.</div>
+        <table class="sim-t2" id="simT"></table>
+        <div style="text-align:right;margin-top:6px"><button class="can-btn" onclick="simClear()">Borrar todo</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== VARIACIÓN Y APORTE POR DIVISIÓN (consulta; no entra al PDF) ====================== -->
+  <div class="modal-overlay" id="divModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-box can-box">
+      <button class="modal-close" onclick="document.getElementById('divModal').classList.remove('open')">✕</button>
+      <div class="modal-title">Variación y aporte por división</div>
+      <div class="modal-sub" id="divSub"></div>
+      <div class="cg">
+        <div class="cg-row">Variación del precio de cada división <span>(cuánto subió su precio, sin ponderar)</span></div>
+        <div class="cg-g">
+          <div><div class="ch-t">Mensual (%)</div><div class="hb" id="cgVm"></div></div>
+          <div><div class="ch-t" id="cgVaT">Acumulado del año (%)</div><div class="hb" id="cgVa"></div></div>
+        </div>
+        <div class="cg-row">Aporte de cada división al IPC <span>(variación × su peso en la canasta; suma el IPC)</span></div>
+        <div class="cg-g">
+          <div><div class="ch-t" id="cgImT">Mensual (pp)</div><div class="hb" id="cgIm"></div></div>
+          <div><div class="ch-t" id="cgIaT">Acumulado del año (pp)</div><div class="hb" id="cgIa"></div></div>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -292,7 +443,7 @@
       <div class="modal-sub">Cómo agregar el mes más reciente al tracker</div>
       <div class="modal-step"><div class="modal-step-n">1.</div><div class="modal-step-body">Descargar el <b>PDF</b> del Boletín Estadístico IPC del mes en <a href="https://www.ine.gob.cl" target="_blank">ine.gob.cl</a>.</div></div>
       <div class="modal-step"><div class="modal-step-n">2.</div><div class="modal-step-body"><b>Adjuntar la Master de los lunes y el Forecast.</b></div></div>
-      <div class="modal-step"><div class="modal-step-n">3.</div><div class="modal-step-body">Adjuntar también el <b>boletín INE</b> y <b>este HTML vigente</b> en el chat del proyecto para agregar el nuevo mes.</div></div>
+      <div class="modal-step"><div class="modal-step-n">3.</div><div class="modal-step-body">Adjuntar también el <b>boletín INE</b>, el <b>Excel IPC del INE</b> (ipc-xls, para la Canasta IPC) y <b>este HTML vigente</b> en el chat del proyecto para agregar el nuevo mes.</div></div>
       <div class="modal-step"><div class="modal-step-n">4.</div><div class="modal-step-body"><b>Descargar</b> el HTML actualizado y guardarlo en: <b>G:\Unidades compartidas\MFO-Dashboards\Monitores\Estrategia</b></div></div>
     </div>
   </div>
@@ -313,6 +464,7 @@
    4) DIV_ULT: reemplazar con la variación acumulada e incidencia mensual del mes (fuente A).
    5) HIST, HIST_TOT, HIST_AVG: reemplazar con la tabla "Inflación Mensual" (fuente B).
    6) INE_DIV, INE_PROD: reemplazar con los textos de la página 2 del boletín (fuente A).
+   7) CAN_IPC, CANASTA: reemplazar con el último mes del Excel IPC del INE (fuente D).
    Cambio de año (enero): mover los arreglos del año que termina a IPC_PREV / DIVS_PREV
    y dejar IPC / DIVS.m con un solo valor (enero). Las tablas de 12 meses se arman solas.
    ===================================================================== */
@@ -401,10 +553,10 @@ const HIST={
   2023:[0.8,-0.1,1.1,0.3,0.1,-0.2,0.4,0.1,0.7,0.4,0.7,-0.5],
   2024:[0.7,0.6,0.4,0.5,0.3,-0.1,0.7,0.3,0.1,1.0,0.2,-0.2],
   2025:[1.1,0.4,0.5,0.2,0.2,-0.4,0.9,0.0,0.4,0.0,0.3,-0.2],
-  2026:[0.4,0.0,1.0,1.3,0.2,0.0,0.1,0.6,0.4,0.5,0.6,-0.2],
-  2027:[0.3,0.3,0.6,0.3,0.3,0.0,0.4,0.2,0.4,0.3,0.3,-0.1]
+  2026:[0.4,0.0,1.0,1.3,0.2,0.0,0.1,0.6,0.4,0.5,0.6,0.0],
+  2027:[0.3,0.2,0.6,0.3,0.3,0.1,0.4,0.2,0.4,0.3,-0.1,0.5]
 };
-const HIST_TOT={2017:2.3,2018:2.6,2019:3.0,2020:3.0,2021:7.2,2022:12.8,2023:3.9,2024:4.5,2025:3.5,2026:4.8,2027:3.4}   // 2026 = acumulado INE a nov (5,0%) × proyección dic;
+const HIST_TOT={2017:2.3,2018:2.6,2019:3.0,2020:3.0,2021:7.2,2022:12.8,2023:3.9,2024:4.5,2025:3.5,2026:5.0,2027:3.5}   // 2026 = acumulado INE a nov (índices: 5,04%) × proyección dic (0,0%); 2027 = Excel Comité IPC & UF;
 const HIST_AVG={lab:'Prom. 2010/2020',m:[0.3,0.3,0.4,0.2,0.2,0.1,0.3,0.2,0.4,0.5,0.0,0.1],tot:3.1};
 
 /* Textos de la página 2 del boletín INE (fuente A), literales. dir: 'up' | 'down'. */
@@ -423,6 +575,626 @@ const INE_PROD=[   // orden del boletín: columna izquierda y luego derecha
   {t:'Transporte aéreo internacional',x:'Consignó un crecimiento de 8,4%, con 0,052pp., acumulando 29,4% en el año.'},
   {t:'Gastos comunes',x:'Reportó un descenso mensual de 1,9%, con una incidencia de -0,028pp., registrando una variación de 3,7% durante el año.'},
   {t:'Medicamentos para el sistema genito-urinario y hormonas',x:'Registró una disminución mensual de 8,4%, con -0,027pp., acumulando 3,6% durante el año.'}
+];
+/* Canasta IPC (fuente D: Excel IPC del INE, hoja "IPC 2023=100", último mes; hasta producto).
+   Se regenera completo cada mes. */
+const CAN_IPC={mes:'Noviembre 2026',idx:114.77,vm:0.6,v12:4.8,va:5.0};
+/* [código, nivel (1 división · 2 grupo · 3 clase · 4 subclase · 5 producto), glosa, ponderación, índice,
+    var. mensual, var. 12 meses, var. acumulada, incidencia mensual, incidencia 12 meses, incidencia acumulada] */
+const CANASTA=[
+  ["1", 1, "Alimentos y bebidas no alcohólicas", 22.15348, 116.11, 0.2, 4.9, 5.3, 0.051, 1.095, 1.176],
+  ["1.1", 2, "Alimentos", 19.9127, 115.47, 0.3, 4.8, 5.1, 0.069, 0.962, 1.031],
+  ["1.1.1", 3, "Pan, cereales, harinas y pastas", 4.29417, 111.78, -0.5, 2.3, 2.7, -0.022, 0.099, 0.117],
+  ["1.1.1.1", 4, "Arroz", 0.22304, 128.73, -1.0, 1.5, 3.7, -0.002, 0.004, 0.009],
+  ["1.1.1.1.1", 5, "Arroz", 0.22304, 128.73, -1.0, 1.5, 3.7, -0.002, 0.004, 0.009],
+  ["1.1.1.2", 4, "Harina de cereales", 0.13801, 94.31, -0.1, 3.2, 5.8, 0.0, 0.004, 0.006],
+  ["1.1.1.2.1", 5, "Harina de trigo", 0.10111, 91.92, -0.1, 1.3, 4.8, 0.0, 0.001, 0.004],
+  ["1.1.1.2.2", 5, "Harina de otros cereales", 0.0369, 100.88, 0.0, 8.2, 8.3, 0.0, 0.003, 0.003],
+  ["1.1.1.3", 4, "Pan y productos de panadería", 3.36173, 112.42, -0.5, 1.8, 2.1, -0.016, 0.062, 0.07],
+  ["1.1.1.3.1", 5, "Pan", 2.21583, 107.95, -0.3, 1.5, 1.8, -0.006, 0.033, 0.039],
+  ["1.1.1.3.2", 5, "Productos de repostería", 0.62508, 125.66, -1.6, 3.2, 3.0, -0.011, 0.022, 0.021],
+  ["1.1.1.3.3", 5, "Galletas", 0.44886, 116.18, 0.1, 0.4, 0.8, 0.001, 0.002, 0.004],
+  ["1.1.1.3.4", 5, "Masas saladas preparadas", 0.07196, 111.66, 0.1, 6.4, 9.1, 0.0, 0.004, 0.006],
+  ["1.1.1.4", 4, "Cereales para el desayuno", 0.1617, 112.37, -1.6, 6.7, 6.6, -0.003, 0.01, 0.01],
+  ["1.1.1.4.1", 5, "Cereales para el desayuno", 0.1617, 112.37, -1.6, 6.7, 6.6, -0.003, 0.01, 0.01],
+  ["1.1.1.5", 4, "Pastas", 0.25987, 97.02, -1.0, 5.0, 6.0, -0.002, 0.011, 0.013],
+  ["1.1.1.5.1", 5, "Pastas", 0.25987, 97.02, -1.0, 5.0, 6.0, -0.002, 0.011, 0.013],
+  ["1.1.1.6", 4, "Snacks", 0.14982, 113.13, 0.6, 5.9, 5.3, 0.001, 0.009, 0.008],
+  ["1.1.1.6.1", 5, "Snacks", 0.14982, 113.13, 0.6, 5.9, 5.3, 0.001, 0.009, 0.008],
+  ["1.1.2", 3, "Carnes", 4.95434, 119.17, 1.2, 3.5, 3.0, 0.06, 0.181, 0.157],
+  ["1.1.2.1", 4, "Carne fresca, refrigerada o congelada", 3.731, 122.86, 1.8, 5.0, 4.5, 0.072, 0.201, 0.181],
+  ["1.1.2.1.1", 5, "Carne de vacuno", 2.13465, 129.44, 3.4, 11.2, 10.4, 0.08, 0.255, 0.238],
+  ["1.1.2.1.2", 5, "Carne de pollo", 1.0303, 115.33, -1.6, -5.1, -4.2, -0.016, -0.059, -0.047],
+  ["1.1.2.1.3", 5, "Carne de cerdo", 0.50492, 108.33, 1.8, 0.1, -2.3, 0.009, 0.0, -0.012],
+  ["1.1.2.1.4", 5, "Carne de pavo", 0.06113, 140.46, -0.8, 6.5, 3.5, -0.001, 0.005, 0.003],
+  ["1.1.2.2", 4, "Carnes procesadas", 1.22334, 107.9, -1.0, -1.6, -2.0, -0.012, -0.02, -0.024],
+  ["1.1.2.2.1", 5, "Cecinas", 1.07909, 108.75, -1.0, -2.5, -2.8, -0.01, -0.027, -0.031],
+  ["1.1.2.2.2", 5, "Hamburguesas", 0.10511, 101.64, -1.4, 8.8, 8.2, -0.001, 0.008, 0.007],
+  ["1.1.2.2.3", 5, "Carnes apanadas", 0.03914, 101.33, -0.9, -1.0, -0.9, 0.0, 0.0, 0.0],
+  ["1.1.3", 3, "Pescados y mariscos", 0.75001, 116.69, 2.9, 8.1, 9.4, 0.022, 0.06, 0.068],
+  ["1.1.3.1", 4, "Pescados frescos o refrigerados", 0.36037, 121.06, 5.0, 10.4, 13.2, 0.018, 0.038, 0.046],
+  ["1.1.3.1.1", 5, "Pescados frescos o refrigerados", 0.36037, 121.06, 5.0, 10.4, 13.2, 0.018, 0.038, 0.046],
+  ["1.1.3.2", 4, "Pescados en conserva", 0.25749, 112.31, 2.0, 4.7, 3.9, 0.005, 0.012, 0.01],
+  ["1.1.3.2.1", 5, "Pescados en conserva", 0.25749, 112.31, 2.0, 4.7, 3.9, 0.005, 0.012, 0.01],
+  ["1.1.3.3", 4, "Mariscos frescos o refrigerados", 0.10311, 113.94, -0.5, 10.8, 13.0, -0.001, 0.01, 0.012],
+  ["1.1.3.3.1", 5, "Mariscos frescos o refrigerados", 0.10311, 113.94, -0.5, 10.8, 13.0, -0.001, 0.01, 0.012],
+  ["1.1.3.4", 4, "Mariscos en conserva", 0.02904, 111.03, -3.6, -0.7, -1.3, -0.001, 0.0, 0.0],
+  ["1.1.3.4.1", 5, "Mariscos en conserva", 0.02904, 111.03, -3.6, -0.7, -1.3, -0.001, 0.0, 0.0],
+  ["1.1.4", 3, "Lácteos, bebidas vegetales y huevos", 2.66268, 111.33, -1.2, -0.5, -0.1, -0.031, -0.013, -0.003],
+  ["1.1.4.1", 4, "Leche líquida", 0.36921, 109.39, -2.5, -0.6, 0.0, -0.009, -0.002, 0.0],
+  ["1.1.4.1.1", 5, "Leche líquida", 0.36921, 109.39, -2.5, -0.6, 0.0, -0.009, -0.002, 0.0],
+  ["1.1.4.2", 4, "Otras leches y cremas", 0.24122, 101.51, -2.0, -0.2, -0.6, -0.004, 0.0, -0.001],
+  ["1.1.4.2.1", 5, "Leche en polvo", 0.13892, 104.26, -1.4, 2.8, 2.3, -0.002, 0.004, 0.003],
+  ["1.1.4.2.2", 5, "Cremas y leches conservadas", 0.1023, 97.77, -2.9, -4.3, -4.5, -0.003, -0.004, -0.004],
+  ["1.1.4.3", 4, "Bebidas vegetales", 0.02403, 105.67, -3.8, 0.0, -3.3, -0.001, 0.0, -0.001],
+  ["1.1.4.3.1", 5, "Bebidas vegetales", 0.02403, 105.67, -3.8, 0.0, -3.3, -0.001, 0.0, -0.001],
+  ["1.1.4.4", 4, "Quesos", 0.99125, 111.98, -0.3, 0.0, 0.2, -0.003, 0.0, 0.002],
+  ["1.1.4.4.1", 5, "Quesos", 0.99125, 111.98, -0.3, 0.0, 0.2, -0.003, 0.0, 0.002],
+  ["1.1.4.5", 4, "Yogures y productos similares", 0.33643, 114.19, 0.3, 4.6, 4.0, 0.001, 0.016, 0.013],
+  ["1.1.4.5.1", 5, "Yogures y productos similares", 0.33643, 114.19, 0.3, 4.6, 4.0, 0.001, 0.016, 0.013],
+  ["1.1.4.6", 4, "Postres lácteos", 0.22855, 118.32, 0.5, 1.7, 2.0, 0.001, 0.004, 0.005],
+  ["1.1.4.6.1", 5, "Postres lácteos", 0.22855, 118.32, 0.5, 1.7, 2.0, 0.001, 0.004, 0.005],
+  ["1.1.4.7", 4, "Huevos", 0.47199, 111.36, -3.4, -5.9, -4.2, -0.016, -0.03, -0.021],
+  ["1.1.4.7.1", 5, "Huevos", 0.47199, 111.36, -3.4, -5.9, -4.2, -0.016, -0.03, -0.021],
+  ["1.1.5", 3, "Aceites y grasas", 0.66354, 106.62, -2.0, 0.6, -0.1, -0.013, 0.004, -0.001],
+  ["1.1.5.1", 4, "Aceites vegetales", 0.38381, 104.54, -1.7, 0.4, 0.0, -0.006, 0.001, 0.0],
+  ["1.1.5.1.1", 5, "Aceite vegetal y de maravilla", 0.31637, 93.69, -1.3, 3.0, 3.1, -0.003, 0.008, 0.008],
+  ["1.1.5.1.2", 5, "Aceite de oliva", 0.06744, 155.45, -2.8, -6.4, -7.7, -0.003, -0.006, -0.008],
+  ["1.1.5.2", 4, "Mantequilla", 0.20964, 109.51, -3.6, 1.2, -0.3, -0.007, 0.003, -0.001],
+  ["1.1.5.2.1", 5, "Mantequilla", 0.20964, 109.51, -3.6, 1.2, -0.3, -0.007, 0.003, -0.001],
+  ["1.1.5.3", 4, "Margarina", 0.07009, 109.35, 1.1, -0.1, -0.3, 0.001, 0.0, 0.0],
+  ["1.1.5.3.1", 5, "Margarina", 0.07009, 109.35, 1.1, -0.1, -0.3, 0.001, 0.0, 0.0],
+  ["1.1.6", 3, "Frutas y frutos secos", 1.6269, 110.26, 2.9, 2.6, 2.2, 0.044, 0.042, 0.035],
+  ["1.1.6.1", 4, "Frutas frescas", 1.45258, 109.55, 3.2, 2.2, 1.7, 0.043, 0.031, 0.024],
+  ["1.1.6.1.1", 5, "Paltas", 0.44206, 99.87, 0.3, 3.9, 2.2, 0.001, 0.015, 0.009],
+  ["1.1.6.1.2", 5, "Frutas de estación", 0.39019, 126.12, 6.4, 0.4, 6.2, 0.026, 0.002, 0.026],
+  ["1.1.6.1.3", 5, "Plátanos", 0.20535, 112.12, -3.3, 2.6, 5.5, -0.007, 0.005, 0.011],
+  ["1.1.6.1.4", 5, "Limones", 0.15015, 79.1, 4.8, -1.0, -13.1, 0.005, -0.001, -0.016],
+  ["1.1.6.1.5", 5, "Naranjas", 0.12263, 113.21, 8.6, 3.0, -2.7, 0.01, 0.004, -0.004],
+  ["1.1.6.1.6", 5, "Manzanas", 0.11352, 119.05, 7.0, 4.8, -1.6, 0.008, 0.006, -0.002],
+  ["1.1.6.1.7", 5, "Peras", 0.02868, 121.16, 3.6, 4.3, -2.0, 0.001, 0.001, -0.001],
+  ["1.1.6.2", 4, "Frutos secos", 0.14506, 120.5, 0.9, 7.0, 7.5, 0.001, 0.01, 0.011],
+  ["1.1.6.2.1", 5, "Frutos secos", 0.14506, 120.5, 0.9, 7.0, 7.5, 0.001, 0.01, 0.011],
+  ["1.1.6.3", 4, "Frutas preservadas", 0.02926, 94.91, -0.9, -0.3, 0.9, 0.0, 0.0, 0.0],
+  ["1.1.6.3.1", 5, "Frutas preservadas", 0.02926, 94.91, -0.9, -0.3, 0.9, 0.0, 0.0, 0.0],
+  ["1.1.7", 3, "Hortalizas, legumbres y tubérculos", 2.39607, 123.43, 0.4, 21.8, 25.3, 0.011, 0.484, 0.546],
+  ["1.1.7.1", 4, "Hortalizas y leguminosas", 1.36772, 131.82, 0.6, 21.4, 27.4, 0.009, 0.29, 0.355],
+  ["1.1.7.1.1", 5, "Verduras de estación", 0.41119, 117.74, -2.8, 10.0, 14.0, -0.012, 0.04, 0.054],
+  ["1.1.7.1.2", 5, "Tomates", 0.33514, 138.24, 8.7, 25.3, 43.0, 0.032, 0.085, 0.127],
+  ["1.1.7.1.3", 5, "Lechugas", 0.18525, 131.23, -3.7, 19.2, 17.5, -0.008, 0.036, 0.033],
+  ["1.1.7.1.4", 5, "Cebollas y cebollines", 0.14496, 117.49, 3.7, 19.9, 18.2, 0.005, 0.026, 0.024],
+  ["1.1.7.1.5", 5, "Zapallos", 0.09399, 162.8, 11.9, 30.5, 36.3, 0.014, 0.033, 0.037],
+  ["1.1.7.1.6", 5, "Zanahorias", 0.08344, 158.08, -4.6, 48.2, 50.6, -0.006, 0.039, 0.041],
+  ["1.1.7.1.7", 5, "Pimientos morrones", 0.07618, 146.93, -6.9, 30.8, 41.7, -0.007, 0.024, 0.03],
+  ["1.1.7.1.8", 5, "Zapallos italianos", 0.03757, 120.42, -20.5, 21.2, 22.4, -0.01, 0.007, 0.008],
+  ["1.1.7.2", 4, "Papas", 0.38981, 109.92, 1.0, 86.5, 83.3, 0.004, 0.181, 0.178],
+  ["1.1.7.2.1", 5, "Papas", 0.38981, 109.92, 1.0, 86.5, 83.3, 0.004, 0.181, 0.178],
+  ["1.1.7.3", 4, "Legumbres secas", 0.12616, 114.46, 0.3, -1.6, -1.9, 0.0, -0.002, -0.003],
+  ["1.1.7.3.1", 5, "Legumbres secas", 0.12616, 114.46, 0.3, -1.6, -1.9, 0.0, -0.002, -0.003],
+  ["1.1.7.4", 4, "Verduras congeladas", 0.12297, 100.67, -2.0, 0.2, 0.0, -0.002, 0.0, 0.0],
+  ["1.1.7.4.1", 5, "Verduras congeladas", 0.12297, 100.67, -2.0, 0.2, 0.0, -0.002, 0.0, 0.0],
+  ["1.1.7.5", 4, "Otras preparaciones de vegetales", 0.38941, 117.56, 0.0, 3.6, 3.9, 0.0, 0.015, 0.016],
+  ["1.1.7.5.1", 5, "Papas fritas", 0.15577, 118.39, 0.3, 3.7, 4.5, 0.0, 0.006, 0.007],
+  ["1.1.7.5.2", 5, "Verduras encurtidas", 0.07432, 135.05, -1.0, -1.3, -0.4, -0.001, -0.001, 0.0],
+  ["1.1.7.5.3", 5, "Papas congeladas y deshidratadas", 0.07302, 109.42, 0.4, 4.7, 5.6, 0.0, 0.003, 0.004],
+  ["1.1.7.5.4", 5, "Hortalizas en conserva", 0.05416, 107.34, 0.8, 6.8, 6.5, 0.0, 0.003, 0.003],
+  ["1.1.7.5.5", 5, "Sustitutos vegetales de carne", 0.03214, 108.76, -0.9, 11.0, 5.5, 0.0, 0.003, 0.002],
+  ["1.1.8", 3, "Azúcar, confites y postres", 1.0901, 118.83, -0.3, 3.6, 2.8, -0.004, 0.041, 0.033],
+  ["1.1.8.1", 4, "Azúcar", 0.12692, 102.81, -0.1, 1.4, -1.6, 0.0, 0.002, -0.002],
+  ["1.1.8.1.1", 5, "Azúcar", 0.12692, 102.81, -0.1, 1.4, -1.6, 0.0, 0.002, -0.002],
+  ["1.1.8.2", 4, "Endulzantes", 0.05791, 99.09, -0.3, 1.1, 1.9, 0.0, 0.001, 0.001],
+  ["1.1.8.2.1", 5, "Endulzantes", 0.05791, 99.09, -0.3, 1.1, 1.9, 0.0, 0.001, 0.001],
+  ["1.1.8.3", 4, "Mermeladas y postres no lácteos", 0.15275, 106.9, -0.3, -0.1, -0.8, 0.0, 0.0, -0.001],
+  ["1.1.8.3.1", 5, "Mermeladas", 0.09165, 105.35, -0.6, -2.7, -5.1, -0.001, -0.002, -0.005],
+  ["1.1.8.3.2", 5, "Postres no lácteos", 0.0611, 109.23, 0.2, 3.8, 6.3, 0.0, 0.002, 0.004],
+  ["1.1.8.4", 4, "Chocolates", 0.35149, 132.38, -0.4, 2.4, 1.9, -0.002, 0.01, 0.008],
+  ["1.1.8.4.1", 5, "Chocolates", 0.35149, 132.38, -0.4, 2.4, 1.9, -0.002, 0.01, 0.008],
+  ["1.1.8.5", 4, "Helados", 0.25666, 118.26, -0.7, 6.4, 6.3, -0.002, 0.017, 0.016],
+  ["1.1.8.5.1", 5, "Helados", 0.25666, 118.26, -0.7, 6.4, 6.3, -0.002, 0.017, 0.016],
+  ["1.1.8.6", 4, "Caramelos y gomas de mascar", 0.14437, 121.5, 0.5, 8.4, 7.0, 0.001, 0.012, 0.01],
+  ["1.1.8.6.1", 5, "Caramelos y gomas de mascar", 0.14437, 121.5, 0.5, 8.4, 7.0, 0.001, 0.012, 0.01],
+  ["1.1.9", 3, "Productos alimenticios varios", 1.47489, 115.02, 0.2, 4.3, 5.2, 0.003, 0.064, 0.077],
+  ["1.1.9.1", 4, "Platos preparados adquiridos en tiendas y supermercados", 0.66987, 116.97, 0.3, 7.0, 8.3, 0.002, 0.047, 0.055],
+  ["1.1.9.1.1", 5, "Platos preparados adquiridos en tiendas y supermercados", 0.66987, 116.97, 0.3, 7.0, 8.3, 0.002, 0.047, 0.055],
+  ["1.1.9.2", 4, "Alimentos para bebé", 0.07593, 113.47, -2.4, 5.1, 6.4, -0.002, 0.004, 0.005],
+  ["1.1.9.2.1", 5, "Alimentos para bebé", 0.07593, 113.47, -2.4, 5.1, 6.4, -0.002, 0.004, 0.005],
+  ["1.1.9.3", 4, "Aderezos, salsas de tomate y sal", 0.37833, 106.18, -0.1, -2.1, -1.8, 0.0, -0.008, -0.007],
+  ["1.1.9.3.1", 5, "Aderezos", 0.24924, 103.93, -0.1, -2.9, -2.5, 0.0, -0.007, -0.006],
+  ["1.1.9.3.2", 5, "Salsas de tomate", 0.1046, 109.75, -0.1, -1.7, -1.8, 0.0, -0.002, -0.002],
+  ["1.1.9.3.3", 5, "Sal", 0.02449, 113.83, -0.1, 4.2, 4.6, 0.0, 0.001, 0.001],
+  ["1.1.9.4", 4, "Aliños", 0.10145, 121.37, 3.2, 7.1, 7.1, 0.003, 0.007, 0.007],
+  ["1.1.9.4.1", 5, "Aliños", 0.10145, 121.37, 3.2, 7.1, 7.1, 0.003, 0.007, 0.007],
+  ["1.1.9.5", 4, "Otros productos alimenticios", 0.24931, 121.11, -0.1, 5.1, 6.6, 0.0, 0.013, 0.017],
+  ["1.1.9.5.1", 5, "Suplementos alimenticios y nutricionales", 0.12902, 125.21, -0.2, 7.4, 8.5, 0.0, 0.01, 0.012],
+  ["1.1.9.5.2", 5, "Sopas y cremas", 0.07266, 121.9, 0.9, 3.9, 5.3, 0.001, 0.003, 0.004],
+  ["1.1.9.5.3", 5, "Manjar y dulces untables", 0.04763, 108.78, -1.3, 0.2, 3.4, -0.001, 0.0, 0.002],
+  ["1.2", 2, "Bebidas no alcohólicas", 2.24078, 121.75, -0.7, 5.6, 6.2, -0.018, 0.133, 0.145],
+  ["1.2.1", 3, "Jugos", 0.37959, 126.0, -1.1, 5.7, 5.4, -0.005, 0.024, 0.022],
+  ["1.2.1.1", 4, "Jugos", 0.37959, 126.0, -1.1, 5.7, 5.4, -0.005, 0.024, 0.022],
+  ["1.2.1.1.1", 5, "Jugos líquidos", 0.31511, 125.86, -1.2, 6.5, 6.1, -0.004, 0.022, 0.021],
+  ["1.2.1.1.2", 5, "Jugos en polvo", 0.06448, 126.68, -0.6, 1.7, 2.1, 0.0, 0.001, 0.002],
+  ["1.2.2", 3, "Café y sucedáneos", 0.21962, 138.95, -4.1, 2.6, 1.8, -0.012, 0.007, 0.005],
+  ["1.2.2.1", 4, "Café y sucedáneos", 0.21962, 138.95, -4.1, 2.6, 1.8, -0.012, 0.007, 0.005],
+  ["1.2.2.1.1", 5, "Café y sucedáneos", 0.21962, 138.95, -4.1, 2.6, 1.8, -0.012, 0.007, 0.005],
+  ["1.2.3", 3, "Té", 0.18816, 108.74, 0.4, -1.8, -0.8, 0.001, -0.003, -0.002],
+  ["1.2.3.1", 4, "Té", 0.18816, 108.74, 0.4, -1.8, -0.8, 0.001, -0.003, -0.002],
+  ["1.2.3.1.1", 5, "Té", 0.18816, 108.74, 0.4, -1.8, -0.8, 0.001, -0.003, -0.002],
+  ["1.2.4", 3, "Agua embotellada", 0.29368, 131.86, 0.3, 6.0, 6.5, 0.001, 0.02, 0.022],
+  ["1.2.4.1", 4, "Agua embotellada", 0.29368, 131.86, 0.3, 6.0, 6.5, 0.001, 0.02, 0.022],
+  ["1.2.4.1.1", 5, "Agua embotellada", 0.29368, 131.86, 0.3, 6.0, 6.5, 0.001, 0.02, 0.022],
+  ["1.2.5", 3, "Bebidas gaseosas", 0.96972, 117.48, -0.4, 8.1, 9.4, -0.004, 0.078, 0.089],
+  ["1.2.5.1", 4, "Bebidas gaseosas", 0.96972, 117.48, -0.4, 8.1, 9.4, -0.004, 0.078, 0.089],
+  ["1.2.5.1.1", 5, "Bebidas gaseosas", 0.96972, 117.48, -0.4, 8.1, 9.4, -0.004, 0.078, 0.089],
+  ["1.2.6", 3, "Otras bebidas no alcohólicas", 0.19001, 112.36, 0.5, 4.0, 4.5, 0.001, 0.007, 0.008],
+  ["1.2.6.1", 4, "Otras bebidas no alcohólicas", 0.19001, 112.36, 0.5, 4.0, 4.5, 0.001, 0.007, 0.008],
+  ["1.2.6.1.2", 5, "Otras bebidas no alcohólicas", 0.19001, 112.36, 0.5, 4.0, 4.5, 0.001, 0.007, 0.008],
+  ["2", 1, "Bebidas alcohólicas y tabaco", 3.68125, 111.86, -0.6, 5.4, 5.8, -0.021, 0.192, 0.207],
+  ["2.1", 2, "Bebidas alcohólicas", 2.58728, 111.07, -0.8, 5.1, 5.7, -0.021, 0.128, 0.142],
+  ["2.1.1", 3, "Destilados", 0.4421, 101.06, -0.6, 2.6, 2.3, -0.002, 0.01, 0.009],
+  ["2.1.1.1", 4, "Destilados", 0.4421, 101.06, -0.6, 2.6, 2.3, -0.002, 0.01, 0.009],
+  ["2.1.1.1.1", 5, "Otros destilados", 0.28439, 97.83, 0.5, 2.6, 3.1, 0.001, 0.006, 0.008],
+  ["2.1.1.1.2", 5, "Piscos", 0.15771, 106.91, -2.3, 2.6, 0.9, -0.004, 0.004, 0.001],
+  ["2.1.2", 3, "Vinos", 0.87882, 115.51, -1.0, 8.9, 10.7, -0.009, 0.076, 0.09],
+  ["2.1.2.1", 4, "Vinos", 0.87882, 115.51, -1.0, 8.9, 10.7, -0.009, 0.076, 0.09],
+  ["2.1.2.1.1", 5, "Vinos", 0.87882, 115.51, -1.0, 8.9, 10.7, -0.009, 0.076, 0.09],
+  ["2.1.3", 3, "Cervezas", 1.16859, 112.36, -0.7, 3.6, 3.7, -0.008, 0.041, 0.043],
+  ["2.1.3.1", 4, "Cervezas", 1.16859, 112.36, -0.7, 3.6, 3.7, -0.008, 0.041, 0.043],
+  ["2.1.3.1.1", 5, "Cervezas", 1.16859, 112.36, -0.7, 3.6, 3.7, -0.008, 0.041, 0.043],
+  ["2.1.4", 3, "Cócteles y licores", 0.09777, 101.04, -1.3, 0.6, 0.6, -0.001, 0.001, 0.001],
+  ["2.1.4.1", 4, "Cócteles y licores", 0.09777, 101.04, -1.3, 0.6, 0.6, -0.001, 0.001, 0.001],
+  ["2.1.4.1.1", 5, "Cócteles y licores", 0.09777, 101.04, -1.3, 0.6, 0.6, -0.001, 0.001, 0.001],
+  ["2.2", 2, "Cigarrillos", 1.09397, 113.74, 0.0, 6.0, 6.0, 0.0, 0.064, 0.064],
+  ["2.2.1", 3, "Cigarrillos", 1.09397, 113.74, 0.0, 6.0, 6.0, 0.0, 0.064, 0.064],
+  ["2.2.1.1", 4, "Cigarrillos", 1.09397, 113.74, 0.0, 6.0, 6.0, 0.0, 0.064, 0.064],
+  ["2.2.1.1.1", 5, "Cigarrillos", 1.09397, 113.74, 0.0, 6.0, 6.0, 0.0, 0.064, 0.064],
+  ["3", 1, "Vestuario y calzado", 2.9004, 92.45, 3.6, -3.2, 0.0, 0.081, -0.08, 0.001],
+  ["3.1", 2, "Vestuario", 1.88944, 88.38, 3.0, -3.9, -0.4, 0.043, -0.061, -0.006],
+  ["3.1.1", 3, "Vestuario", 1.75721, 89.08, 3.4, -3.8, -0.3, 0.044, -0.057, -0.004],
+  ["3.1.1.1", 4, "Vestuario para hombres", 0.65295, 99.18, 4.9, -1.2, 3.7, 0.026, -0.007, 0.021],
+  ["3.1.1.1.1", 5, "Pantalones para hombre", 0.23362, 113.26, 6.5, 1.2, 6.3, 0.014, 0.003, 0.014],
+  ["3.1.1.1.2", 5, "Camisas y poleras para hombre", 0.20592, 102.62, 4.2, -0.6, 5.7, 0.007, -0.001, 0.01],
+  ["3.1.1.1.3", 5, "Ropa de abrigo para hombre", 0.1666, 76.76, 2.8, -4.8, -1.2, 0.003, -0.006, -0.001],
+  ["3.1.1.1.4", 5, "Ropa interior y de dormir para hombre", 0.04681, 93.59, 4.6, -7.2, -4.9, 0.002, -0.003, -0.002],
+  ["3.1.1.2", 4, "Vestuario para mujeres", 0.63683, 79.35, 3.1, -6.2, -2.9, 0.013, -0.03, -0.014],
+  ["3.1.1.2.1", 5, "Pantalones, faldas y vestidos para mujer", 0.25794, 82.33, 1.2, -7.1, -4.0, 0.002, -0.015, -0.008],
+  ["3.1.1.2.2", 5, "Ropa de abrigo para mujer", 0.16703, 63.64, 3.6, -8.6, -5.4, 0.003, -0.009, -0.006],
+  ["3.1.1.2.3", 5, "Blusas y poleras para mujer", 0.12927, 81.25, 3.0, -5.9, -4.0, 0.003, -0.006, -0.004],
+  ["3.1.1.2.4", 5, "Ropa interior, de baño y de dormir para mujer", 0.08259, 98.87, 7.9, -0.3, 5.3, 0.005, 0.0, 0.004],
+  ["3.1.1.3", 4, "Vestuario infantil", 0.2639, 77.04, 2.8, -9.7, -6.5, 0.005, -0.02, -0.013],
+  ["3.1.1.3.1", 5, "Pantalones, faldas y vestidos infantiles", 0.09686, 81.52, 2.6, -10.9, -8.0, 0.002, -0.009, -0.006],
+  ["3.1.1.3.2", 5, "Poleras infantiles", 0.06844, 79.67, 2.6, -7.7, -5.8, 0.001, -0.004, -0.003],
+  ["3.1.1.3.3", 5, "Ropa de abrigo infantil", 0.06459, 64.85, 3.5, -11.4, -7.7, 0.001, -0.005, -0.003],
+  ["3.1.1.3.4", 5, "Ropa interior, de baño y de dormir infantil", 0.03401, 82.18, 2.6, -7.7, -1.7, 0.001, -0.002, 0.0],
+  ["3.1.1.4", 4, "Vestuario para lactantes", 0.02419, 64.4, 0.3, -6.7, -2.9, 0.0, -0.001, 0.0],
+  ["3.1.1.4.1", 5, "Vestuario para lactantes", 0.02419, 64.4, 0.3, -6.7, -2.9, 0.0, -0.001, 0.0],
+  ["3.1.1.5", 4, "Vestuario escolar", 0.17934, 107.89, 0.0, 1.0, 1.0, 0.0, 0.002, 0.002],
+  ["3.1.1.5.1", 5, "Vestuario escolar", 0.17934, 107.89, 0.0, 1.0, 1.0, 0.0, 0.002, 0.002],
+  ["3.1.2", 3, "Accesorios de vestir", 0.10312, 64.15, -3.1, -10.7, -5.6, -0.002, -0.007, -0.004],
+  ["3.1.2.1", 4, "Accesorios de vestir", 0.10312, 64.15, -3.1, -10.7, -5.6, -0.002, -0.007, -0.004],
+  ["3.1.2.1.1", 5, "Accesorios de vestir", 0.10312, 64.15, -3.1, -10.7, -5.6, -0.002, -0.007, -0.004],
+  ["3.1.3", 3, "Servicios de limpieza y reparación de vestuario", 0.02911, 132.09, 1.1, 8.9, 7.7, 0.0, 0.003, 0.003],
+  ["3.1.3.1", 4, "Servicios de limpieza y reparación de vestuario", 0.02911, 132.09, 1.1, 8.9, 7.7, 0.0, 0.003, 0.003],
+  ["3.1.3.1.1", 5, "Servicios de limpieza y reparación de vestuario", 0.02911, 132.09, 1.1, 8.9, 7.7, 0.0, 0.003, 0.003],
+  ["3.2", 2, "Calzado", 1.01096, 100.05, 4.5, -2.0, 0.7, 0.038, -0.019, 0.007],
+  ["3.2.1", 3, "Calzado", 1.01096, 100.05, 4.5, -2.0, 0.7, 0.038, -0.019, 0.007],
+  ["3.2.1.1", 4, "Calzado para hombres", 0.38681, 103.29, 5.4, 0.6, 3.3, 0.018, 0.002, 0.012],
+  ["3.2.1.1.1", 5, "Zapatillas para hombre", 0.27643, 110.65, 6.5, 5.5, 6.7, 0.016, 0.015, 0.018],
+  ["3.2.1.1.2", 5, "Zapatos para hombre", 0.11038, 84.84, 1.9, -12.6, -6.5, 0.002, -0.012, -0.006],
+  ["3.2.1.2", 4, "Calzado para mujeres", 0.38362, 97.68, 4.0, -3.3, 1.0, 0.013, -0.012, 0.003],
+  ["3.2.1.2.1", 5, "Zapatillas para mujer", 0.19985, 110.94, 4.6, 1.2, 6.1, 0.009, 0.002, 0.012],
+  ["3.2.1.2.2", 5, "Calzado de estación para mujer", 0.09881, 75.57, 1.6, -15.2, -13.3, 0.001, -0.012, -0.01],
+  ["3.2.1.2.3", 5, "Zapatos para mujer", 0.08496, 92.19, 4.7, -2.4, 3.2, 0.003, -0.002, 0.002],
+  ["3.2.1.3", 4, "Calzado infantil", 0.24053, 98.65, 3.5, -4.3, -3.8, 0.007, -0.01, -0.009],
+  ["3.2.1.3.1", 5, "Zapatillas infantiles", 0.19016, 101.87, 4.0, -5.8, -5.6, 0.007, -0.011, -0.011],
+  ["3.2.1.3.2", 5, "Calzado de estación infantil", 0.05037, 86.49, 1.5, 2.9, 5.1, 0.001, 0.001, 0.002],
+  ["4", 1, "Vivienda y servicios básicos", 16.76332, 125.41, 0.7, 4.6, 4.5, 0.123, 0.842, 0.827],
+  ["4.1", 2, "Arriendo", 7.20402, 114.45, 0.3, 3.1, 3.0, 0.02, 0.223, 0.222],
+  ["4.1.1", 3, "Arriendo", 7.20402, 114.45, 0.3, 3.1, 3.0, 0.02, 0.223, 0.222],
+  ["4.1.1.1", 4, "Arriendo", 7.20402, 114.45, 0.3, 3.1, 3.0, 0.02, 0.223, 0.222],
+  ["4.1.1.1.1", 5, "Arriendo", 7.20402, 114.45, 0.3, 3.1, 3.0, 0.02, 0.223, 0.222],
+  ["4.2", 2, "Conservación y reparación de la vivienda", 1.88936, 116.29, 1.6, 4.9, 4.5, 0.031, 0.093, 0.087],
+  ["4.2.1", 3, "Materiales para el mantenimiento de la vivienda", 0.78449, 108.28, 3.3, 0.9, 1.1, 0.024, 0.007, 0.009],
+  ["4.2.1.1", 4, "Materiales para el mantenimiento de la vivienda", 0.78449, 108.28, 3.3, 0.9, 1.1, 0.024, 0.007, 0.009],
+  ["4.2.1.1.1", 5, "Materiales para la reparación de la vivienda", 0.44338, 110.88, 4.3, 1.7, 2.3, 0.018, 0.008, 0.01],
+  ["4.2.1.1.2", 5, "Pinturas y barnices", 0.15045, 106.68, 1.7, 2.1, -0.2, 0.002, 0.003, 0.0],
+  ["4.2.1.1.3", 5, "Griferia y accesorios", 0.09858, 99.67, 5.0, -3.1, -0.4, 0.004, -0.003, 0.0],
+  ["4.2.1.1.4", 5, "Sellantes y pegamentos", 0.09208, 107.55, -0.2, -1.2, -0.8, 0.0, -0.001, -0.001],
+  ["4.2.2", 3, "Servicios para el mantenimiento de la vivienda", 1.10487, 121.98, 0.6, 7.6, 6.8, 0.007, 0.087, 0.078],
+  ["4.2.2.1", 4, "Servicios para el mantenimiento de la vivienda", 1.10487, 121.98, 0.6, 7.6, 6.8, 0.007, 0.087, 0.078],
+  ["4.2.2.1.1", 5, "Servicios para el mantenimiento de la vivienda", 1.03569, 122.47, 0.6, 7.5, 6.7, 0.006, 0.081, 0.073],
+  ["4.2.2.1.2", 5, "Servicios de alarma para la vivienda", 0.06918, 114.6, 0.4, 8.6, 8.5, 0.0, 0.006, 0.006],
+  ["4.3", 2, "Suministro de agua y servicios relacionados con la vivienda", 2.96012, 118.75, -0.5, 5.2, 4.3, -0.017, 0.158, 0.133],
+  ["4.3.1", 3, "Suministro de agua", 1.4934, 116.61, 0.7, 5.4, 4.7, 0.011, 0.082, 0.071],
+  ["4.3.1.1", 4, "Suministro de agua", 1.4934, 116.61, 0.7, 5.4, 4.7, 0.011, 0.082, 0.071],
+  ["4.3.1.1.1", 5, "Suministro de agua", 1.4934, 116.61, 0.7, 5.4, 4.7, 0.011, 0.082, 0.071],
+  ["4.3.2", 3, "Servicio de retiro de basura", 0.11045, 122.95, 0.0, 8.3, 8.3, 0.0, 0.01, 0.01],
+  ["4.3.2.1", 4, "Servicio de retiro de basura", 0.11045, 122.95, 0.0, 8.3, 8.3, 0.0, 0.01, 0.01],
+  ["4.3.2.1.1", 5, "Servicio de retiro de basura", 0.11045, 122.95, 0.0, 8.3, 8.3, 0.0, 0.01, 0.01],
+  ["4.3.3", 3, "Gastos comunes", 1.35627, 120.77, -1.9, 4.7, 3.7, -0.028, 0.067, 0.053],
+  ["4.3.3.1", 4, "Gastos comunes", 1.35627, 120.77, -1.9, 4.7, 3.7, -0.028, 0.067, 0.053],
+  ["4.3.3.1.1", 5, "Gastos comunes", 1.35627, 120.77, -1.9, 4.7, 3.7, -0.028, 0.067, 0.053],
+  ["4.4", 2, "Suministro de electricidad, gas y otros combustibles", 4.70982, 150.02, 1.5, 6.0, 6.3, 0.089, 0.368, 0.385],
+  ["4.4.1", 3, "Suministro de electricidad", 2.20959, 176.77, 0.3, 2.6, 2.6, 0.009, 0.091, 0.091],
+  ["4.4.1.1", 4, "Suministro de electricidad", 2.20959, 176.77, 0.3, 2.6, 2.6, 0.009, 0.091, 0.091],
+  ["4.4.1.1.1", 5, "Suministro de electricidad", 2.20959, 176.77, 0.3, 2.6, 2.6, 0.009, 0.091, 0.091],
+  ["4.4.2", 3, "Gas", 1.99329, 130.79, 3.6, 12.4, 13.2, 0.08, 0.262, 0.279],
+  ["4.4.2.1", 4, "Gas por red", 0.61726, 117.83, 0.0, 6.5, 6.6, 0.0, 0.041, 0.041],
+  ["4.4.2.1.1", 5, "Gas por red", 0.61726, 117.83, 0.0, 6.5, 6.6, 0.0, 0.041, 0.041],
+  ["4.4.2.2", 4, "Gas licuado", 1.37603, 136.6, 5.1, 14.8, 16.0, 0.08, 0.222, 0.238],
+  ["4.4.2.2.1", 5, "Gas licuado", 1.37603, 136.6, 5.1, 14.8, 16.0, 0.08, 0.222, 0.238],
+  ["4.4.3", 3, "Parafina", 0.19404, 105.96, 0.0, -0.9, -0.9, 0.0, -0.002, -0.002],
+  ["4.4.3.1", 4, "Parafina", 0.19404, 105.96, 0.0, -0.9, -0.9, 0.0, -0.002, -0.002],
+  ["4.4.3.1.1", 5, "Parafina", 0.19404, 105.96, 0.0, -0.9, -0.9, 0.0, -0.002, -0.002],
+  ["4.4.4", 3, "Otros combustibles de uso doméstico", 0.3129, 111.0, 0.1, 5.4, 5.4, 0.0, 0.016, 0.016],
+  ["4.4.4.1", 4, "Otros combustibles de uso doméstico", 0.3129, 111.0, 0.1, 5.4, 5.4, 0.0, 0.016, 0.016],
+  ["4.4.4.1.1", 5, "Otros combustibles de uso doméstico", 0.3129, 111.0, 0.1, 5.4, 5.4, 0.0, 0.016, 0.016],
+  ["5", 1, "Equipamiento y mantención del hogar", 6.18583, 103.98, 0.7, 1.8, 1.7, 0.042, 0.105, 0.1],
+  ["5.1", 2, "Muebles y artículos para el hogar", 1.09351, 96.27, 2.6, -0.8, 1.2, 0.023, -0.008, 0.011],
+  ["5.1.1", 3, "Muebles y artículos para el hogar", 1.07218, 96.0, 2.6, -0.9, 1.1, 0.023, -0.009, 0.01],
+  ["5.1.1.1", 4, "Muebles para el hogar", 0.95227, 96.99, 2.6, -0.8, 1.0, 0.021, -0.007, 0.008],
+  ["5.1.1.1.1", 5, "Camas", 0.29902, 96.66, -0.8, -0.8, 2.4, -0.002, -0.002, 0.006],
+  ["5.1.1.1.2", 5, "Muebles para living", 0.29349, 95.83, 2.8, -1.4, -1.5, 0.007, -0.004, -0.004],
+  ["5.1.1.1.3", 5, "Muebles para cocina", 0.13524, 99.15, 8.5, 1.6, 1.0, 0.009, 0.002, 0.001],
+  ["5.1.1.1.4", 5, "Muebles para comedor", 0.11506, 104.76, 3.1, 0.1, 3.4, 0.003, 0.0, 0.004],
+  ["5.1.1.1.5", 5, "Colchones", 0.07208, 91.56, 4.3, -3.9, 2.6, 0.002, -0.002, 0.002],
+  ["5.1.1.1.6", 5, "Muebles para escritorio", 0.03738, 87.59, 4.9, -1.4, -2.3, 0.001, 0.0, -0.001],
+  ["5.1.1.2", 4, "Muebles para jardín y exteriores", 0.02552, 87.41, 3.6, 8.0, 15.2, 0.001, 0.002, 0.003],
+  ["5.1.1.2.1", 5, "Muebles para jardín y exteriores", 0.02552, 87.41, 3.6, 8.0, 15.2, 0.001, 0.002, 0.003],
+  ["5.1.1.3", 4, "Artículos ornamentales", 0.09439, 88.27, 2.3, -4.4, -0.4, 0.002, -0.004, 0.0],
+  ["5.1.1.3.1", 5, "Artículos ornamentales", 0.09439, 88.27, 2.3, -4.4, -0.4, 0.002, -0.004, 0.0],
+  ["5.1.2", 3, "Reparación de muebles", 0.02133, 110.01, 0.2, 3.1, 3.0, 0.0, 0.001, 0.001],
+  ["5.1.2.1", 4, "Reparación de muebles", 0.02133, 110.01, 0.2, 3.1, 3.0, 0.0, 0.001, 0.001],
+  ["5.1.2.1.1", 5, "Reparación de muebles", 0.02133, 110.01, 0.2, 3.1, 3.0, 0.0, 0.001, 0.001],
+  ["5.2", 2, "Textiles para el hogar", 0.28002, 83.74, 1.5, -3.8, -3.1, 0.003, -0.008, -0.007],
+  ["5.2.1", 3, "Textiles para el hogar", 0.28002, 83.74, 1.5, -3.8, -3.1, 0.003, -0.008, -0.007],
+  ["5.2.1.1", 4, "Textiles para living y comedor", 0.05311, 87.83, 0.1, -1.6, -0.7, 0.0, -0.001, 0.0],
+  ["5.2.1.1.1", 5, "Textiles para living y comedor", 0.05311, 87.83, 0.1, -1.6, -0.7, 0.0, -0.001, 0.0],
+  ["5.2.1.2", 4, "Textiles para cama", 0.14606, 77.67, 3.4, -8.4, -6.2, 0.003, -0.01, -0.007],
+  ["5.2.1.2.1", 5, "Textiles para cama", 0.14606, 77.67, 3.4, -8.4, -6.2, 0.003, -0.01, -0.007],
+  ["5.2.1.3", 4, "Textiles para baño y cocina", 0.08085, 92.05, -0.5, 2.7, 0.5, 0.0, 0.002, 0.0],
+  ["5.2.1.3.1", 5, "Textiles para baño y cocina", 0.08085, 92.05, -0.5, 2.7, 0.5, 0.0, 0.002, 0.0],
+  ["5.3", 2, "Artefactos para el hogar", 1.25024, 107.99, 0.9, 4.2, 2.5, 0.01, 0.05, 0.03],
+  ["5.3.1", 3, "Grandes artefactos eléctricos o no para el hogar", 0.89939, 112.07, 1.7, 5.5, 2.6, 0.015, 0.048, 0.023],
+  ["5.3.1.1", 4, "Línea blanca", 0.48005, 120.43, 2.2, 7.1, 3.4, 0.011, 0.035, 0.017],
+  ["5.3.1.1.1", 5, "Refrigeradores", 0.30881, 130.71, 2.6, 10.7, 4.5, 0.009, 0.036, 0.016],
+  ["5.3.1.1.2", 5, "Cocinas", 0.09, 101.81, 3.8, 2.7, 0.8, 0.003, 0.002, 0.001],
+  ["5.3.1.1.3", 5, "Hornos eléctricos y microondas", 0.08124, 101.96, -0.9, -3.6, 0.9, -0.001, -0.003, 0.001],
+  ["5.3.1.2", 4, "Lavadoras", 0.22099, 105.77, 1.5, 3.5, 0.2, 0.003, 0.007, 0.0],
+  ["5.3.1.2.1", 5, "Lavadoras", 0.22099, 105.77, 1.5, 3.5, 0.2, 0.003, 0.007, 0.0],
+  ["5.3.1.3", 4, "Artículos para calefacción del hogar y calefón", 0.13026, 101.15, -0.7, 5.6, 5.2, -0.001, 0.006, 0.006],
+  ["5.3.1.3.1", 5, "Artículos para calefacción del hogar", 0.08928, 104.04, 0.0, 7.6, 7.6, 0.0, 0.006, 0.006],
+  ["5.3.1.3.2", 5, "Calefón", 0.04098, 94.85, -2.3, 1.1, -0.2, -0.001, 0.0, 0.0],
+  ["5.3.1.4", 4, "Aspiradoras", 0.03154, 87.87, 1.7, -1.0, -1.5, 0.0, 0.0, 0.0],
+  ["5.3.1.4.1", 5, "Aspiradoras", 0.03154, 87.87, 1.7, -1.0, -1.5, 0.0, 0.0, 0.0],
+  ["5.3.1.5", 4, "Otros artefactos grandes para el hogar", 0.03655, 100.25, 4.6, -0.4, 0.2, 0.001, 0.0, 0.0],
+  ["5.3.1.5.1", 5, "Otros artefactos grandes para el hogar", 0.03655, 100.25, 4.6, -0.4, 0.2, 0.001, 0.0, 0.0],
+  ["5.3.2", 3, "Electrodomésticos pequeños de cocina", 0.29236, 95.18, -2.1, -1.2, 0.8, -0.005, -0.003, 0.002],
+  ["5.3.2.1", 4, "Electrodomésticos pequeños de cocina", 0.29236, 95.18, -2.1, -1.2, 0.8, -0.005, -0.003, 0.002],
+  ["5.3.2.1.1", 5, "Electrodomésticos pequeños de cocina", 0.29236, 95.18, -2.1, -1.2, 0.8, -0.005, -0.003, 0.002],
+  ["5.3.3", 3, "Reparación de artefactos para el hogar", 0.05849, 109.14, 0.1, 8.6, 8.6, 0.0, 0.005, 0.005],
+  ["5.3.3.1", 4, "Reparación de artefactos para el hogar", 0.05849, 109.14, 0.1, 8.6, 8.6, 0.0, 0.005, 0.005],
+  ["5.3.3.1.1", 5, "Reparación de artefactos para el hogar", 0.05849, 109.14, 0.1, 8.6, 8.6, 0.0, 0.005, 0.005],
+  ["5.4", 2, "Cristalería, vajilla y utensilios para el hogar", 0.28177, 99.84, 2.7, -3.9, -1.6, 0.007, -0.01, -0.004],
+  ["5.4.1", 3, "Cristalería, vajilla y utensilios para el hogar", 0.28177, 99.84, 2.7, -3.9, -1.6, 0.007, -0.01, -0.004],
+  ["5.4.1.1", 4, "Vajilla", 0.09582, 90.22, 1.4, -6.1, -2.2, 0.001, -0.005, -0.002],
+  ["5.4.1.1.1", 5, "Vajilla", 0.09582, 90.22, 1.4, -6.1, -2.2, 0.001, -0.005, -0.002],
+  ["5.4.1.2", 4, "Utensilios de cocina", 0.18595, 104.79, 3.4, -2.9, -1.3, 0.006, -0.005, -0.002],
+  ["5.4.1.2.1", 5, "Utensilios de cocina", 0.18595, 104.79, 3.4, -2.9, -1.3, 0.006, -0.005, -0.002],
+  ["5.5", 2, "Herramientas y equipos para el hogar y el jardín", 0.1831, 98.55, 3.7, -1.6, 1.3, 0.006, -0.003, 0.002],
+  ["5.5.1", 3, "Herramientas eléctricas y accesorios", 0.0755, 109.02, 6.8, 1.7, 8.2, 0.005, 0.001, 0.006],
+  ["5.5.1.1", 4, "Herramientas eléctricas y accesorios", 0.0755, 109.02, 6.8, 1.7, 8.2, 0.005, 0.001, 0.006],
+  ["5.5.1.1.1", 5, "Herramientas eléctricas y accesorios", 0.0755, 109.02, 6.8, 1.7, 8.2, 0.005, 0.001, 0.006],
+  ["5.5.2", 3, "Herramientas manuales y accesorios", 0.1076, 91.2, 1.2, -4.2, -3.9, 0.001, -0.004, -0.004],
+  ["5.5.2.1", 4, "Herramientas manuales y accesorios", 0.03201, 98.1, 0.4, -4.8, -5.0, 0.0, -0.001, -0.001],
+  ["5.5.2.1.1", 5, "Herramientas manuales y accesorios", 0.03201, 98.1, 0.4, -4.8, -5.0, 0.0, -0.001, -0.001],
+  ["5.5.2.2", 4, "Pequeños accesorios eléctricos", 0.07559, 88.28, 1.6, -3.9, -3.4, 0.001, -0.002, -0.002],
+  ["5.5.2.2.1", 5, "Pequeños accesorios eléctricos", 0.07559, 88.28, 1.6, -3.9, -3.4, 0.001, -0.002, -0.002],
+  ["5.6", 2, "Bienes y servicios para la mantención del hogar", 3.09719, 107.61, -0.2, 2.9, 2.3, -0.007, 0.085, 0.068],
+  ["5.6.1", 3, "Bienes no durables para el hogar", 1.35931, 100.54, -0.6, 1.9, 0.8, -0.007, 0.023, 0.01],
+  ["5.6.1.1", 4, "Productos de limpieza para el hogar", 0.82287, 100.08, -0.7, 0.9, 0.9, -0.005, 0.007, 0.007],
+  ["5.6.1.1.1", 5, "Detergentes y suavizantes para ropa", 0.40363, 94.03, -1.1, -1.1, -0.4, -0.004, -0.004, -0.001],
+  ["5.6.1.1.2", 5, "Desinfectantes", 0.14487, 109.9, -0.3, 1.7, -0.4, 0.0, 0.002, -0.001],
+  ["5.6.1.1.3", 5, "Artículos de limpieza", 0.10267, 104.13, 0.6, 3.2, 3.2, 0.001, 0.003, 0.003],
+  ["5.6.1.1.4", 5, "Limpiadores multiuso", 0.10071, 101.33, -1.5, -1.3, -1.4, -0.001, -0.001, -0.001],
+  ["5.6.1.1.5", 5, "Lavalozas", 0.07099, 106.78, -0.9, 9.6, 11.1, -0.001, 0.006, 0.007],
+  ["5.6.1.2", 4, "Otros bienes no durables para el hogar", 0.53644, 101.24, -0.4, 3.5, 0.7, -0.002, 0.017, 0.004],
+  ["5.6.1.2.1", 5, "Servilletas y toallas de papel", 0.22898, 102.95, 0.2, 0.6, -1.8, 0.0, 0.001, -0.004],
+  ["5.6.1.2.2", 5, "Bolsas plásticas", 0.12097, 82.14, -0.2, -2.8, -6.2, 0.0, -0.003, -0.006],
+  ["5.6.1.2.3", 5, "Aromatizadores", 0.09572, 126.17, -2.0, 19.3, 13.6, -0.002, 0.018, 0.013],
+  ["5.6.1.2.4", 5, "Clavos y tornillos", 0.04802, 90.88, 0.2, -1.9, -2.2, 0.0, -0.001, -0.001],
+  ["5.6.1.2.5", 5, "Insecticidas", 0.04275, 101.99, 0.6, 3.0, 3.0, 0.0, 0.001, 0.001],
+  ["5.6.2", 3, "Servicio doméstico", 1.73788, 113.14, 0.0, 3.5, 3.3, 0.0, 0.061, 0.057],
+  ["5.6.2.1", 4, "Servicio doméstico", 1.73788, 113.14, 0.0, 3.5, 3.3, 0.0, 0.061, 0.057],
+  ["5.6.2.1.1", 5, "Servicio doméstico", 1.73788, 113.14, 0.0, 3.5, 3.3, 0.0, 0.061, 0.057],
+  ["6", 1, "Salud", 8.21206, 113.79, -0.2, 4.1, 3.6, -0.02, 0.339, 0.301],
+  ["6.1", 2, "Medicamentos y productos para la salud", 3.17403, 112.81, -0.9, 3.4, 3.3, -0.028, 0.107, 0.105],
+  ["6.1.1", 3, "Medicamentos", 2.45055, 114.81, -1.0, 4.1, 3.8, -0.025, 0.102, 0.094],
+  ["6.1.1.1", 4, "Medicamentos", 2.39372, 114.8, -1.1, 4.2, 3.8, -0.027, 0.101, 0.093],
+  ["6.1.1.1.1", 5, "Medicamentos para el aparato digestivo y metabólico", 0.58323, 120.5, 0.2, 6.7, 5.5, 0.001, 0.04, 0.034],
+  ["6.1.1.1.2", 5, "Medicamentos para el sistema nervioso central", 0.48344, 116.8, 0.8, 4.4, 4.3, 0.004, 0.022, 0.021],
+  ["6.1.1.1.3", 5, "Medicamentos para el sistema genito-urinario y hormonas", 0.30867, 107.91, -8.4, -0.8, 3.6, -0.027, -0.003, 0.011],
+  ["6.1.1.1.4", 5, "Medicamentos para el sistema respiratorio", 0.25577, 111.01, -5.3, -0.6, -1.8, -0.014, -0.002, -0.005],
+  ["6.1.1.1.5", 5, "Medicamentos para el aparato cardiovascular", 0.21695, 107.67, 1.3, 3.2, 3.0, 0.003, 0.007, 0.006],
+  ["6.1.1.1.6", 5, "Medicamentos antiinflamatorios no corticoides, antimigrañosos y sistema osteo-muscular", 0.18186, 116.17, 1.9, 7.3, 4.4, 0.003, 0.013, 0.008],
+  ["6.1.1.1.7", 5, "Medicamentos dermatológicos, desinfectantes y antisépticos", 0.13556, 126.37, 1.6, 11.1, 7.4, 0.002, 0.016, 0.011],
+  ["6.1.1.1.8", 5, "Medicamentos antiinfecciosos, antivirales y antifungicos", 0.08144, 108.59, 0.7, 5.9, 5.5, 0.001, 0.005, 0.004],
+  ["6.1.1.1.9", 5, "Preparados oftalmológicos", 0.07753, 110.34, 0.2, 2.2, 2.1, 0.0, 0.002, 0.002],
+  ["6.1.1.1.10", 5, "Medicamentos para el tratamiento del cáncer, modificadores del sistema inmune y fármacos utilizados en los cuidados paliativos del dolor", 0.06927, 106.05, -0.4, 1.5, 2.0, 0.0, 0.001, 0.001],
+  ["6.1.1.2", 4, "Productos homeopáticos", 0.05683, 115.1, 2.7, 2.6, 2.6, 0.002, 0.002, 0.002],
+  ["6.1.1.2.1", 5, "Productos homeopáticos", 0.05683, 115.1, 2.7, 2.6, 2.6, 0.002, 0.002, 0.002],
+  ["6.1.2", 3, "Productos médicos", 0.17225, 104.02, -2.8, -2.0, 1.8, -0.005, -0.003, 0.003],
+  ["6.1.2.1", 4, "Productos médicos", 0.17225, 104.02, -2.8, -2.0, 1.8, -0.005, -0.003, 0.003],
+  ["6.1.2.1.1", 5, "Productos para la curación de heridas", 0.08445, 108.13, -0.7, -1.9, 5.6, -0.001, -0.002, 0.004],
+  ["6.1.2.1.2", 5, "Productos de diagnóstico médico", 0.07601, 97.0, -5.2, -3.0, -2.7, -0.004, -0.002, -0.002],
+  ["6.1.2.1.3", 5, "Preservativos", 0.01179, 119.91, -2.9, 2.9, 2.1, 0.0, 0.0, 0.0],
+  ["6.1.3", 3, "Productos de asistencia", 0.55123, 106.64, 0.3, 1.6, 1.5, 0.001, 0.009, 0.008],
+  ["6.1.3.1", 4, "Lentes ópticos", 0.42954, 105.95, 0.3, 1.6, 1.4, 0.001, 0.006, 0.006],
+  ["6.1.3.1.1", 5, "Lentes ópticos", 0.42954, 105.95, 0.3, 1.6, 1.4, 0.001, 0.006, 0.006],
+  ["6.1.3.2", 4, "Productos de asistencia para la audición y la comunicación", 0.04504, 107.1, 1.0, -0.7, -0.7, 0.0, 0.0, 0.0],
+  ["6.1.3.2.1", 5, "Productos de asistencia para la audición y la comunicación", 0.04504, 107.1, 1.0, -0.7, -0.7, 0.0, 0.0, 0.0],
+  ["6.1.3.3", 4, "Artículos ortopédicos", 0.07665, 110.24, -0.1, 3.4, 3.5, 0.0, 0.003, 0.003],
+  ["6.1.3.3.1", 5, "Artículos ortopédicos", 0.07665, 110.24, -0.1, 3.4, 3.5, 0.0, 0.003, 0.003],
+  ["6.2", 2, "Servicios de atención ambulatoria", 3.5309, 114.44, 0.1, 5.0, 4.0, 0.005, 0.177, 0.141],
+  ["6.2.1", 3, "Servicios dentales", 1.55736, 116.41, 0.0, 4.9, 2.6, 0.001, 0.077, 0.042],
+  ["6.2.1.1", 4, "Servicios dentales", 1.55736, 116.41, 0.0, 4.9, 2.6, 0.001, 0.077, 0.042],
+  ["6.2.1.1.1", 5, "Servicios dentales", 1.55736, 116.41, 0.0, 4.9, 2.6, 0.001, 0.077, 0.042],
+  ["6.2.2", 3, "Servicios médicos", 1.97354, 112.89, 0.2, 5.2, 5.1, 0.004, 0.1, 0.099],
+  ["6.2.2.1", 4, "Servicios médicos", 1.97354, 112.89, 0.2, 5.2, 5.1, 0.004, 0.1, 0.099],
+  ["6.2.2.1.1", 5, "Consultas médicas", 1.10947, 111.49, 0.2, 3.9, 3.9, 0.003, 0.042, 0.042],
+  ["6.2.2.1.2", 5, "Procedimientos e intervenciones ambulatorias", 0.86407, 114.67, 0.2, 6.8, 6.7, 0.002, 0.058, 0.057],
+  ["6.3", 2, "Servicios de hospitalización", 0.8414, 113.65, 0.3, 4.0, 4.0, 0.003, 0.034, 0.034],
+  ["6.3.1", 3, "Servicios de hospitalización", 0.8414, 113.65, 0.3, 4.0, 4.0, 0.003, 0.034, 0.034],
+  ["6.3.1.1", 4, "Servicios de hospitalización", 0.8414, 113.65, 0.3, 4.0, 4.0, 0.003, 0.034, 0.034],
+  ["6.3.1.1.1", 5, "Servicios de hospitalización", 0.8414, 113.65, 0.3, 4.0, 4.0, 0.003, 0.034, 0.034],
+  ["6.4", 2, "Servicios de laboratorio y diagnóstico por imagen", 0.66573, 115.21, 0.1, 3.1, 3.1, 0.001, 0.021, 0.021],
+  ["6.4.1", 3, "Servicios de laboratorio y diagnóstico por imagen", 0.66573, 115.21, 0.1, 3.1, 3.1, 0.001, 0.021, 0.021],
+  ["6.4.1.1", 4, "Exámenes de imagenología y radiología", 0.36317, 115.79, 0.2, 3.2, 3.2, 0.001, 0.012, 0.012],
+  ["6.4.1.1.1", 5, "Exámenes de imagenología y radiología", 0.36317, 115.79, 0.2, 3.2, 3.2, 0.001, 0.012, 0.012],
+  ["6.4.1.2", 4, "Exámenes de laboratorio clínico", 0.30256, 114.5, 0.1, 2.9, 2.9, 0.0, 0.009, 0.009],
+  ["6.4.1.2.1", 5, "Exámenes de laboratorio clínico", 0.30256, 114.5, 0.1, 2.9, 2.9, 0.0, 0.009, 0.009],
+  ["7", 1, "Transporte", 13.45108, 113.77, 1.1, 10.5, 10.9, 0.152, 1.331, 1.38],
+  ["7.1", 2, "Adquisición de vehículos", 3.9769, 96.76, 0.3, -1.5, -1.3, 0.011, -0.053, -0.045],
+  ["7.1.1", 3, "Automóviles", 3.85913, 96.76, 0.3, -1.5, -1.3, 0.011, -0.051, -0.045],
+  ["7.1.1.1", 4, "Automóviles nuevos", 3.63561, 97.66, 0.4, -1.3, -1.2, 0.012, -0.044, -0.038],
+  ["7.1.1.1.1", 5, "Automóviles nuevos", 3.63561, 97.66, 0.4, -1.3, -1.2, 0.012, -0.044, -0.038],
+  ["7.1.1.2", 4, "Automóviles usados", 0.22352, 82.22, -0.8, -3.9, -3.8, -0.001, -0.007, -0.007],
+  ["7.1.1.2.1", 5, "Automóviles usados", 0.22352, 82.22, -0.8, -3.9, -3.8, -0.001, -0.007, -0.007],
+  ["7.1.2", 3, "Motocicletas", 0.08329, 101.26, -0.5, -0.7, 0.8, 0.0, -0.001, 0.001],
+  ["7.1.2.1", 4, "Motocicletas", 0.08329, 101.26, -0.5, -0.7, 0.8, 0.0, -0.001, 0.001],
+  ["7.1.2.1.1", 5, "Motocicletas", 0.08329, 101.26, -0.5, -0.7, 0.8, 0.0, -0.001, 0.001],
+  ["7.1.3", 3, "Bicicletas", 0.03448, 85.06, 2.0, -5.1, -2.4, 0.001, -0.001, -0.001],
+  ["7.1.3.1", 4, "Bicicletas", 0.03448, 85.06, 2.0, -5.1, -2.4, 0.001, -0.001, -0.001],
+  ["7.1.3.1.1", 5, "Bicicletas", 0.03448, 85.06, 2.0, -5.1, -2.4, 0.001, -0.001, -0.001],
+  ["7.2", 2, "Funcionamiento de equipos de transporte personal", 6.4502, 122.01, 1.5, 19.7, 20.5, 0.105, 1.184, 1.227],
+  ["7.2.1", 3, "Repuestos y accesorios para vehículos personales", 0.4555, 100.93, 1.2, -6.1, -0.6, 0.005, -0.027, -0.002],
+  ["7.2.1.1", 4, "Neumáticos", 0.10851, 105.77, 0.9, -7.7, -8.0, 0.001, -0.009, -0.009],
+  ["7.2.1.1.1", 5, "Neumáticos", 0.10851, 105.77, 0.9, -7.7, -8.0, 0.001, -0.009, -0.009],
+  ["7.2.1.2", 4, "Repuestos para el automóvil", 0.27028, 103.51, 0.3, -0.9, 1.4, 0.001, -0.002, 0.004],
+  ["7.2.1.2.1", 5, "Repuestos mecánicos para el automóvil", 0.20463, 104.05, 0.8, -0.9, 2.7, 0.002, -0.002, 0.005],
+  ["7.2.1.2.2", 5, "Repuestos eléctricos para el automóvil", 0.06565, 101.85, -1.2, -0.9, -2.4, -0.001, -0.001, -0.002],
+  ["7.2.1.3", 4, "Accesorios para vehículos personales", 0.07671, 85.01, 6.0, -21.5, 5.4, 0.003, -0.016, 0.003],
+  ["7.2.1.3.1", 5, "Accesorios para vehículos personales", 0.07671, 85.01, 6.0, -21.5, 5.4, 0.003, -0.016, 0.003],
+  ["7.2.2", 3, "Combustibles para vehículos personales", 3.88504, 127.67, 2.3, 31.9, 32.6, 0.099, 1.096, 1.117],
+  ["7.2.2.1", 4, "Petróleo diésel", 0.49502, 146.19, 1.7, 56.4, 56.1, 0.011, 0.238, 0.238],
+  ["7.2.2.1.1", 5, "Petróleo diésel", 0.49502, 146.19, 1.7, 56.4, 56.1, 0.011, 0.238, 0.238],
+  ["7.2.2.2", 4, "Gasolina", 3.39002, 124.96, 2.4, 28.5, 29.3, 0.088, 0.858, 0.879],
+  ["7.2.2.2.1", 5, "Gasolina", 3.39002, 124.96, 2.4, 28.5, 29.3, 0.088, 0.858, 0.879],
+  ["7.2.3", 3, "Mantenimiento y reparación de vehículos personales", 1.07699, 117.5, 0.1, 7.3, 7.1, 0.001, 0.078, 0.076],
+  ["7.2.3.1", 4, "Mantenimiento y reparación de vehículos personales", 1.07699, 117.5, 0.1, 7.3, 7.1, 0.001, 0.078, 0.076],
+  ["7.2.3.1.1", 5, "Mantención y reparación de vehículos personales", 1.03862, 117.22, 0.0, 7.3, 7.0, 0.0, 0.075, 0.073],
+  ["7.2.3.1.2", 5, "Servicios de lavado del automóvil", 0.03837, 124.99, 0.4, 7.6, 7.4, 0.0, 0.003, 0.003],
+  ["7.2.4", 3, "Otros servicios relativos a vehículos personales", 1.03267, 114.74, 0.0, 3.5, 3.5, 0.0, 0.037, 0.036],
+  ["7.2.4.1", 4, "Servicios de estacionamiento", 0.2118, 112.14, 0.1, 3.6, 3.2, 0.0, 0.007, 0.007],
+  ["7.2.4.1.1", 5, "Servicios de estacionamiento", 0.2118, 112.14, 0.1, 3.6, 3.2, 0.0, 0.007, 0.007],
+  ["7.2.4.2", 4, "Servicios de peaje", 0.74954, 115.45, 0.0, 3.5, 3.5, 0.0, 0.027, 0.027],
+  ["7.2.4.2.1", 5, "Servicios de peaje", 0.74954, 115.45, 0.0, 3.5, 3.5, 0.0, 0.027, 0.027],
+  ["7.2.4.3", 4, "Servicios vinculados a la circulación del vehículo", 0.07133, 114.95, 0.2, 3.7, 3.7, 0.0, 0.003, 0.003],
+  ["7.2.4.3.1", 5, "Revisión técnica del automóvil", 0.05231, 113.85, 0.0, 2.6, 2.6, 0.0, 0.001, 0.001],
+  ["7.2.4.3.2", 5, "Licencias de conducir", 0.01902, 117.99, 0.9, 6.7, 6.7, 0.0, 0.001, 0.001],
+  ["7.3", 2, "Transporte de pasajeros", 2.99686, 118.62, 1.2, 6.5, 6.5, 0.036, 0.199, 0.198],
+  ["7.3.1", 3, "Transporte de pasajeros por carretera", 1.43655, 117.99, -0.8, 8.5, 4.7, -0.012, 0.122, 0.07],
+  ["7.3.1.1", 4, "Transporte colectivo de pasajeros", 0.81747, 119.28, -0.4, 10.1, 4.8, -0.003, 0.081, 0.041],
+  ["7.3.1.1.1", 5, "Transporte en microbus", 0.28767, 108.7, 0.0, 1.9, 1.9, 0.0, 0.005, 0.005],
+  ["7.3.1.1.2", 5, "Transporte en bus interurbano", 0.27451, 131.42, -1.1, 21.5, 5.7, -0.003, 0.058, 0.018],
+  ["7.3.1.1.3", 5, "Transporte en taxi colectivo", 0.25529, 118.17, 0.0, 6.9, 7.0, 0.0, 0.018, 0.018],
+  ["7.3.1.2", 4, "Transporte privado de pasajeros", 0.43574, 113.65, -1.8, 6.5, 3.7, -0.008, 0.028, 0.016],
+  ["7.3.1.2.1", 5, "Transporte privado de pasajeros", 0.43574, 113.65, -1.8, 6.5, 3.7, -0.008, 0.028, 0.016],
+  ["7.3.1.3", 4, "Transporte escolar", 0.18334, 122.56, 0.0, 6.5, 6.5, 0.0, 0.013, 0.013],
+  ["7.3.1.3.1", 5, "Transporte escolar", 0.18334, 122.56, 0.0, 6.5, 6.5, 0.0, 0.013, 0.013],
+  ["7.3.2", 3, "Transporte aéreo de pasajeros", 0.84581, 124.77, 5.4, 6.0, 12.3, 0.048, 0.055, 0.106],
+  ["7.3.2.1", 4, "Transporte aéreo nacional", 0.19934, 147.45, -1.7, -0.7, -16.4, -0.004, -0.002, -0.053],
+  ["7.3.2.1.1", 5, "Transporte aéreo nacional", 0.19934, 147.45, -1.7, -0.7, -16.4, -0.004, -0.002, -0.053],
+  ["7.3.2.2", 4, "Transporte aéreo internacional", 0.64647, 117.77, 8.4, 8.9, 29.4, 0.052, 0.057, 0.158],
+  ["7.3.2.2.1", 5, "Transporte aéreo internacional", 0.64647, 117.77, 8.4, 8.9, 29.4, 0.052, 0.057, 0.158],
+  ["7.3.3", 3, "Transporte combinado de pasajeros", 0.7145, 112.59, 0.0, 3.1, 3.1, 0.0, 0.022, 0.022],
+  ["7.3.3.1", 4, "Transporte combinado de pasajeros", 0.7145, 112.59, 0.0, 3.1, 3.1, 0.0, 0.022, 0.022],
+  ["7.3.3.1.1", 5, "Transporte combinado de pasajeros", 0.7145, 112.59, 0.0, 3.1, 3.1, 0.0, 0.022, 0.022],
+  ["7.4", 2, "Envío de bienes y paquetería", 0.02712, 113.31, 0.7, 1.7, 0.5, 0.0, 0.0, 0.0],
+  ["7.4.1", 3, "Envío de bienes y paquetería", 0.02712, 113.31, 0.7, 1.7, 0.5, 0.0, 0.0, 0.0],
+  ["7.4.1.1", 4, "Envío de bienes y paquetería", 0.02712, 113.31, 0.7, 1.7, 0.5, 0.0, 0.0, 0.0],
+  ["7.4.1.1.1", 5, "Envío de bienes y paquetería", 0.02712, 113.31, 0.7, 1.7, 0.5, 0.0, 0.0, 0.0],
+  ["8", 1, "Información y comunicación", 6.64634, 104.43, 1.1, 2.3, 3.0, 0.066, 0.143, 0.184],
+  ["8.1", 2, "Equipos y accesorios de información y comunicación", 2.13003, 106.36, 2.8, 13.5, 11.9, 0.054, 0.246, 0.22],
+  ["8.1.1", 3, "Equipos de telefonía móvil", 1.012, 85.34, 1.0, 5.8, 1.7, 0.008, 0.043, 0.013],
+  ["8.1.1.1", 4, "Equipos de telefonía móvil", 1.012, 85.34, 1.0, 5.8, 1.7, 0.008, 0.043, 0.013],
+  ["8.1.1.1.1", 5, "Equipos de telefonía móvil", 1.012, 85.34, 1.0, 5.8, 1.7, 0.008, 0.043, 0.013],
+  ["8.1.2", 3, "Computadores", 0.62115, 133.3, 7.1, 27.9, 30.2, 0.048, 0.165, 0.176],
+  ["8.1.2.1", 4, "Computadores", 0.62115, 133.3, 7.1, 27.9, 30.2, 0.048, 0.165, 0.176],
+  ["8.1.2.1.1", 5, "Computadores", 0.62115, 133.3, 7.1, 27.9, 30.2, 0.048, 0.165, 0.176],
+  ["8.1.3", 3, "Equipos audiovisuales", 0.41852, 124.87, -0.8, 9.6, 7.6, -0.004, 0.042, 0.034],
+  ["8.1.3.1", 4, "Equipos audiovisuales", 0.41852, 124.87, -0.8, 9.6, 7.6, -0.004, 0.042, 0.034],
+  ["8.1.3.1.1", 5, "Televisores", 0.36974, 131.87, -1.1, 11.2, 8.4, -0.005, 0.045, 0.035],
+  ["8.1.3.1.2", 5, "Audífonos y parlantes", 0.04878, 71.86, 3.7, -8.6, -2.5, 0.001, -0.003, -0.001],
+  ["8.1.4", 3, "Dispositivos y accesorios tecnológicos", 0.07836, 65.52, 3.6, -7.5, -5.1, 0.002, -0.004, -0.003],
+  ["8.1.4.1", 4, "Dispositivos y accesorios tecnológicos", 0.07836, 65.52, 3.6, -7.5, -5.1, 0.002, -0.004, -0.003],
+  ["8.1.4.1.1", 5, "Dispositivos y accesorios tecnológicos", 0.07836, 65.52, 3.6, -7.5, -5.1, 0.002, -0.004, -0.003],
+  ["8.2", 2, "Servicios de información y comunicación", 4.51631, 103.53, 0.3, -2.4, -0.8, 0.012, -0.103, -0.036],
+  ["8.2.1", 3, "Servicios de telefonía móvil", 1.89638, 100.16, 0.0, 0.4, 0.4, 0.0, 0.007, 0.007],
+  ["8.2.1.1", 4, "Servicios de telefonía móvil", 1.89638, 100.16, 0.0, 0.4, 0.4, 0.0, 0.007, 0.007],
+  ["8.2.1.1.1", 5, "Servicios de telefonía móvil", 1.89638, 100.16, 0.0, 0.4, 0.4, 0.0, 0.007, 0.007],
+  ["8.2.2", 3, "Conexión a internet", 0.53294, 85.87, 0.0, -14.7, -14.7, 0.0, -0.072, -0.072],
+  ["8.2.2.1", 4, "Conexión a internet", 0.53294, 85.87, 0.0, -14.7, -14.7, 0.0, -0.072, -0.072],
+  ["8.2.2.1.1", 5, "Conexión a internet", 0.53294, 85.87, 0.0, -14.7, -14.7, 0.0, -0.072, -0.072],
+  ["8.2.3", 3, "Pack de telecomunicaciones", 1.35714, 105.02, 0.0, -3.8, 1.1, 0.0, -0.051, 0.014],
+  ["8.2.3.1", 4, "Pack de telecomunicaciones", 1.35714, 105.02, 0.0, -3.8, 1.1, 0.0, -0.051, 0.014],
+  ["8.2.3.1.1", 5, "Pack de telecomunicaciones", 1.35714, 105.02, 0.0, -3.8, 1.1, 0.0, -0.051, 0.014],
+  ["8.2.4", 3, "Suscripción a contenidos audiovisuales", 0.72985, 122.4, 1.5, 1.6, 1.9, 0.012, 0.013, 0.015],
+  ["8.2.4.1", 4, "Suscripción a contenidos audiovisuales", 0.72985, 122.4, 1.5, 1.6, 1.9, 0.012, 0.013, 0.015],
+  ["8.2.4.1.1", 5, "Suscripción a contenidos audiovisuales", 0.72985, 122.4, 1.5, 1.6, 1.9, 0.012, 0.013, 0.015],
+  ["9", 1, "Recreación, deportes y cultura", 4.75354, 112.06, 1.0, 6.7, 6.6, 0.048, 0.308, 0.303],
+  ["9.1", 2, "Equipos de juegos para recreación", 0.06251, 105.26, 1.6, -2.3, -0.2, 0.001, -0.001, 0.0],
+  ["9.1.1", 3, "Equipos de juegos para recreación", 0.06251, 105.26, 1.6, -2.3, -0.2, 0.001, -0.001, 0.0],
+  ["9.1.1.1", 4, "Equipos de juegos para recreación", 0.06251, 105.26, 1.6, -2.3, -0.2, 0.001, -0.001, 0.0],
+  ["9.1.1.1.1", 5, "Equipos de juegos para recreación", 0.06251, 105.26, 1.6, -2.3, -0.2, 0.001, -0.001, 0.0],
+  ["9.2", 2, "Bienes para recreación", 0.69749, 85.62, 4.2, -3.2, -0.2, 0.021, -0.018, -0.001],
+  ["9.2.1", 3, "Juegos, juguetes y artículos para celebraciones", 0.46747, 87.14, 5.3, -1.4, 2.6, 0.018, -0.005, 0.009],
+  ["9.2.1.1", 4, "Consolas y videojuegos", 0.09761, 91.77, 3.6, 5.6, 8.4, 0.003, 0.004, 0.006],
+  ["9.2.1.1.1", 5, "Consolas de videojuegos", 0.0493, 98.27, 1.6, 11.9, 12.6, 0.001, 0.005, 0.005],
+  ["9.2.1.1.2", 5, "Videojuegos", 0.04831, 85.14, 6.0, -1.0, 3.8, 0.002, 0.0, 0.001],
+  ["9.2.1.2", 4, "Juguetes", 0.28281, 81.0, 7.7, -5.4, 0.3, 0.014, -0.012, 0.001],
+  ["9.2.1.2.1", 5, "Juguetes", 0.28281, 81.0, 7.7, -5.4, 0.3, 0.014, -0.012, 0.001],
+  ["9.2.1.3", 4, "Artículos para celebraciones", 0.08705, 101.88, 0.9, 3.0, 3.0, 0.001, 0.002, 0.002],
+  ["9.2.1.3.1", 5, "Artículos para celebraciones", 0.08705, 101.88, 0.9, 3.0, 3.0, 0.001, 0.002, 0.002],
+  ["9.2.2", 3, "Equipos para deportes y recreación al aire libre", 0.23002, 82.55, 1.9, -6.8, -5.7, 0.003, -0.013, -0.01],
+  ["9.2.2.1", 4, "Equipos e implementos deportivos", 0.1858, 82.41, 2.4, -6.9, -6.1, 0.003, -0.01, -0.009],
+  ["9.2.2.1.1", 5, "Equipos e implementos deportivos", 0.1858, 82.41, 2.4, -6.9, -6.1, 0.003, -0.01, -0.009],
+  ["9.2.2.2", 4, "Artículos de camping y recreación", 0.04422, 83.11, 0.0, -6.2, -3.8, 0.0, -0.002, -0.001],
+  ["9.2.2.2.1", 5, "Artículos de camping y recreación", 0.04422, 83.11, 0.0, -6.2, -3.8, 0.0, -0.002, -0.001],
+  ["9.3", 2, "Productos de jardinería y para mascotas", 1.45545, 98.8, -0.3, 0.6, 0.7, -0.004, 0.008, 0.009],
+  ["9.3.1", 3, "Jardinería y floristería", 0.1613, 108.72, 1.2, 2.4, 3.8, 0.002, 0.004, 0.006],
+  ["9.3.1.1", 4, "Jardinería y floristería", 0.1613, 108.72, 1.2, 2.4, 3.8, 0.002, 0.004, 0.006],
+  ["9.3.1.1.1", 5, "Plantas y productos de jardinería", 0.08194, 103.03, 2.0, 0.1, 1.5, 0.001, 0.0, 0.001],
+  ["9.3.1.1.2", 5, "Arreglos florales", 0.07936, 114.58, 0.5, 4.6, 5.9, 0.0, 0.004, 0.005],
+  ["9.3.2", 3, "Productos para mascotas", 1.29415, 97.57, -0.5, 0.3, 0.3, -0.006, 0.004, 0.003],
+  ["9.3.2.1", 4, "Productos para mascotas", 1.29415, 97.57, -0.5, 0.3, 0.3, -0.006, 0.004, 0.003],
+  ["9.3.2.1.1", 5, "Alimentos para mascotas", 1.02148, 96.77, -0.6, 1.9, 1.8, -0.006, 0.017, 0.016],
+  ["9.3.2.1.2", 5, "Accesorios para mascotas", 0.16058, 89.86, -1.1, -5.4, -5.7, -0.001, -0.008, -0.008],
+  ["9.3.2.1.3", 5, "Medicamentos y productos veterinarios", 0.11209, 115.86, 1.1, -4.2, -4.0, 0.001, -0.005, -0.005],
+  ["9.4", 2, "Servicios recreativos", 1.0478, 117.85, 0.0, 4.3, 5.5, 0.0, 0.046, 0.058],
+  ["9.4.1", 3, "Servicios para mascotas", 0.50543, 117.46, 0.1, 5.6, 4.8, 0.0, 0.029, 0.025],
+  ["9.4.1.1", 4, "Servicios para mascotas", 0.50543, 117.46, 0.1, 5.6, 4.8, 0.0, 0.029, 0.025],
+  ["9.4.1.1.1", 5, "Servicios para mascotas", 0.50543, 117.46, 0.1, 5.6, 4.8, 0.0, 0.029, 0.025],
+  ["9.4.2", 3, "Servicios recreativos y deportivos", 0.50646, 119.5, -0.1, 3.3, 6.4, -0.001, 0.018, 0.033],
+  ["9.4.2.1", 4, "Servicios prestados por centros recreativos", 0.17783, 121.71, -0.1, 5.0, 5.6, 0.0, 0.009, 0.01],
+  ["9.4.2.1.1", 5, "Servicios prestados por centros recreativos", 0.17783, 121.71, -0.1, 5.0, 5.6, 0.0, 0.009, 0.01],
+  ["9.4.2.2", 4, "Servicios asociados a la práctica deportiva", 0.2521, 111.4, 0.4, 4.4, 9.3, 0.001, 0.011, 0.022],
+  ["9.4.2.2.1", 5, "Servicios asociados a la práctica deportiva", 0.2521, 111.4, 0.4, 4.4, 9.3, 0.001, 0.011, 0.022],
+  ["9.4.2.3", 4, "Entradas a espectáculos deportivos", 0.07653, 141.08, -1.4, -2.6, 1.3, -0.001, -0.003, 0.001],
+  ["9.4.2.3.1", 5, "Entradas a espectáculos deportivos", 0.07653, 141.08, -1.4, -2.6, 1.3, -0.001, -0.003, 0.001],
+  ["9.4.3", 3, "Juegos de azar", 0.03591, 100.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  ["9.4.3.1", 4, "Juegos de azar", 0.03591, 100.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  ["9.4.3.1.1", 5, "Juegos de azar", 0.03591, 100.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  ["9.5", 2, "Instrumentos musicales", 0.12146, 100.29, 3.3, 4.7, 10.3, 0.003, 0.005, 0.01],
+  ["9.5.1", 3, "Instrumentos musicales", 0.12146, 100.29, 3.3, 4.7, 10.3, 0.003, 0.005, 0.01],
+  ["9.5.1.1", 4, "Instrumentos musicales", 0.12146, 100.29, 3.3, 4.7, 10.3, 0.003, 0.005, 0.01],
+  ["9.5.1.1.1", 5, "Instrumentos musicales", 0.12146, 100.29, 3.3, 4.7, 10.3, 0.003, 0.005, 0.01],
+  ["9.6", 2, "Entradas a espectáculos culturales", 0.33898, 130.32, 0.2, 13.2, 11.1, 0.001, 0.047, 0.04],
+  ["9.6.1", 3, "Entradas a espectáculos culturales", 0.33898, 130.32, 0.2, 13.2, 11.1, 0.001, 0.047, 0.04],
+  ["9.6.1.1", 4, "Entradas a espectáculos culturales", 0.33898, 130.32, 0.2, 13.2, 11.1, 0.001, 0.047, 0.04],
+  ["9.6.1.1.1", 5, "Entradas a espectáculos culturales", 0.33898, 130.32, 0.2, 13.2, 11.1, 0.001, 0.047, 0.04],
+  ["9.7", 2, "Diarios, libros y papelería", 0.71708, 110.93, 1.5, 5.7, 4.0, 0.01, 0.039, 0.028],
+  ["9.7.1", 3, "Textos educativos y libros", 0.36597, 116.9, 2.6, 7.1, 5.0, 0.01, 0.026, 0.019],
+  ["9.7.1.1", 4, "Textos educativos", 0.12168, 112.6, 0.0, 5.0, 5.0, 0.0, 0.006, 0.006],
+  ["9.7.1.1.1", 5, "Textos educativos", 0.12168, 112.6, 0.0, 5.0, 5.0, 0.0, 0.006, 0.006],
+  ["9.7.1.2", 4, "Libros", 0.24429, 119.04, 3.9, 8.2, 5.1, 0.01, 0.02, 0.013],
+  ["9.7.1.2.1", 5, "Libros", 0.24429, 119.04, 3.9, 8.2, 5.1, 0.01, 0.02, 0.013],
+  ["9.7.2", 3, "Diarios", 0.03039, 156.19, 1.5, 27.5, 26.5, 0.001, 0.009, 0.009],
+  ["9.7.2.1", 4, "Diarios", 0.03039, 156.19, 1.5, 27.5, 26.5, 0.001, 0.009, 0.009],
+  ["9.7.2.1.1", 5, "Diarios", 0.03039, 156.19, 1.5, 27.5, 26.5, 0.001, 0.009, 0.009],
+  ["9.7.3", 3, "Artículos de escritorio y artes manuales", 0.32072, 99.83, 0.0, 1.4, 0.1, 0.0, 0.004, 0.0],
+  ["9.7.3.1", 4, "Artículos de escritorio y artes manuales", 0.32072, 99.83, 0.0, 1.4, 0.1, 0.0, 0.004, 0.0],
+  ["9.7.3.1.1", 5, "Artículos de escritorio y artes manuales", 0.32072, 99.83, 0.0, 1.4, 0.1, 0.0, 0.004, 0.0],
+  ["9.8", 2, "Paquetes turísticos", 0.31277, 202.09, 3.0, 46.0, 37.4, 0.016, 0.182, 0.157],
+  ["9.8.1", 3, "Paquetes turísticos", 0.31277, 202.09, 3.0, 46.0, 37.4, 0.016, 0.182, 0.157],
+  ["9.8.1.1", 4, "Paquetes turísticos", 0.31277, 202.09, 3.0, 46.0, 37.4, 0.016, 0.182, 0.157],
+  ["9.8.1.1.1", 5, "Paquetes turísticos internacionales", 0.2564, 201.37, 5.1, 48.3, 40.4, 0.022, 0.154, 0.136],
+  ["9.8.1.1.2", 5, "Paquetes turísticos nacionales", 0.05637, 205.36, -5.4, 36.4, 25.2, -0.006, 0.028, 0.021],
+  ["10", 1, "Educación", 4.19831, 119.84, 0.0, 5.8, 5.8, 0.0, 0.253, 0.253],
+  ["10.1", 2, "Enseñanza pre-escolar y enseñanza básica", 1.44971, 120.17, 0.0, 6.8, 6.8, 0.0, 0.101, 0.101],
+  ["10.1.1", 3, "Enseñanza pre-escolar y enseñanza básica", 1.44971, 120.17, 0.0, 6.8, 6.8, 0.0, 0.101, 0.101],
+  ["10.1.1.1", 4, "Enseñanza pre-escolar y enseñanza básica", 1.44971, 120.17, 0.0, 6.8, 6.8, 0.0, 0.101, 0.101],
+  ["10.1.1.1.1", 5, "Educación de 2do ciclo de enseñanza básica", 0.50429, 120.2, 0.0, 6.5, 6.5, 0.0, 0.034, 0.034],
+  ["10.1.1.1.2", 5, "Educación de 1er ciclo de enseñanza básica", 0.4744, 121.99, 0.0, 7.6, 7.6, 0.0, 0.037, 0.037],
+  ["10.1.1.1.3", 5, "Educación parvularia", 0.47102, 118.3, 0.0, 6.3, 6.1, 0.0, 0.03, 0.029],
+  ["10.2", 2, "Enseñanza media", 0.58802, 119.19, 0.0, 7.2, 7.2, 0.0, 0.043, 0.043],
+  ["10.2.1", 3, "Enseñanza media", 0.58802, 119.19, 0.0, 7.2, 7.2, 0.0, 0.043, 0.043],
+  ["10.2.1.1", 4, "Enseñanza media", 0.58802, 119.19, 0.0, 7.2, 7.2, 0.0, 0.043, 0.043],
+  ["10.2.1.1.1", 5, "Enseñanza media", 0.58802, 119.19, 0.0, 7.2, 7.2, 0.0, 0.043, 0.043],
+  ["10.3", 2, "Enseñanza superior", 1.91635, 120.39, 0.0, 5.4, 5.4, 0.0, 0.107, 0.107],
+  ["10.3.1", 3, "Enseñanza superior", 1.91635, 120.39, 0.0, 5.4, 5.4, 0.0, 0.107, 0.107],
+  ["10.3.1.1", 4, "Enseñanza superior", 1.91635, 120.39, 0.0, 5.4, 5.4, 0.0, 0.107, 0.107],
+  ["10.3.1.1.1", 5, "Enseñanza universitaria", 1.32753, 121.99, 0.0, 6.1, 6.1, 0.0, 0.085, 0.085],
+  ["10.3.1.1.2", 5, "Enseñanza de post grado y postítulo", 0.30416, 113.8, 0.0, 2.2, 2.2, 0.0, 0.007, 0.007],
+  ["10.3.1.1.3", 5, "Enseñanza en instituto profesional", 0.24884, 119.64, 0.0, 5.1, 5.1, 0.0, 0.013, 0.013],
+  ["10.3.1.1.4", 5, "Enseñanza en centros de formación técnica", 0.03582, 122.21, 0.0, 7.0, 7.0, 0.0, 0.003, 0.003],
+  ["10.4", 2, "Enseñanza no atribuible a ningún nivel", 0.24423, 115.15, 0.0, 0.7, 0.7, 0.0, 0.002, 0.002],
+  ["10.4.1", 3, "Enseñanza no atribuible a ningún nivel", 0.24423, 115.15, 0.0, 0.7, 0.7, 0.0, 0.002, 0.002],
+  ["10.4.1.1", 4, "Pre universitarios", 0.09222, 108.54, 0.0, 1.0, 1.0, 0.0, 0.001, 0.001],
+  ["10.4.1.1.1", 5, "Pre universitarios", 0.09222, 108.54, 0.0, 1.0, 1.0, 0.0, 0.001, 0.001],
+  ["10.4.1.2", 4, "Cursos de capacitación", 0.15201, 119.16, 0.0, 0.6, 0.6, 0.0, 0.001, 0.001],
+  ["10.4.1.2.1", 5, "Cursos de capacitación", 0.15201, 119.16, 0.0, 0.6, 0.6, 0.0, 0.001, 0.001],
+  ["11", 1, "Restaurantes y alojamiento", 6.22047, 124.84, 0.8, 5.9, 5.3, 0.057, 0.398, 0.357],
+  ["11.1", 2, "Restaurantes, cafés y similares", 5.57273, 125.52, 0.8, 6.4, 5.6, 0.049, 0.387, 0.341],
+  ["11.1.1", 3, "Restaurantes, cafés y similares", 5.57273, 125.52, 0.8, 6.4, 5.6, 0.049, 0.387, 0.341],
+  ["11.1.1.1", 4, "Restaurantes, cafés y similares", 5.57273, 125.52, 0.8, 6.4, 5.6, 0.049, 0.387, 0.341],
+  ["11.1.1.1.1", 5, "Alimentos adquiridos en restaurantes, cafés y similares", 5.05372, 126.03, 0.9, 6.5, 5.7, 0.048, 0.356, 0.312],
+  ["11.1.1.1.2", 5, "Bebidas no alcohólicas adquiridas en restaurantes, cafés y similares", 0.31495, 122.58, 0.3, 4.6, 4.4, 0.001, 0.015, 0.015],
+  ["11.1.1.1.3", 5, "Bebidas alcohólicas adquiridas en restaurantes, cafés y similares", 0.20406, 117.47, -0.1, 7.5, 6.6, 0.0, 0.015, 0.014],
+  ["11.2", 2, "Servicios de alojamiento", 0.64774, 118.94, 1.2, 1.6, 2.3, 0.008, 0.011, 0.016],
+  ["11.2.1", 3, "Servicios de alojamiento", 0.64774, 118.94, 1.2, 1.6, 2.3, 0.008, 0.011, 0.016],
+  ["11.2.1.1", 4, "Servicios de alojamiento", 0.64774, 118.94, 1.2, 1.6, 2.3, 0.008, 0.011, 0.016],
+  ["11.2.1.1.1", 5, "Servicios de alojamiento", 0.64774, 118.94, 1.2, 1.6, 2.3, 0.008, 0.011, 0.016],
+  ["12", 1, "Seguros y servicios financieros", 1.10487, 89.5, -1.8, -11.6, -10.1, -0.016, -0.119, -0.102],
+  ["12.1", 2, "Seguros", 0.85256, 86.9, -2.5, -15.4, -13.6, -0.017, -0.123, -0.106],
+  ["12.1.1", 3, "Seguros", 0.85256, 86.9, -2.5, -15.4, -13.6, -0.017, -0.123, -0.106],
+  ["12.1.1.1", 4, "Seguros", 0.85256, 86.9, -2.5, -15.4, -13.6, -0.017, -0.123, -0.106],
+  ["12.1.1.1.1", 5, "Seguros", 0.85256, 86.9, -2.5, -15.4, -13.6, -0.017, -0.123, -0.106],
+  ["12.2", 2, "Gastos financieros", 0.25231, 98.26, 0.3, 1.9, 1.9, 0.001, 0.004, 0.004],
+  ["12.2.1", 3, "Gastos financieros", 0.25231, 98.26, 0.3, 1.9, 1.9, 0.001, 0.004, 0.004],
+  ["12.2.1.1", 4, "Gastos financieros", 0.25231, 98.26, 0.3, 1.9, 1.9, 0.001, 0.004, 0.004],
+  ["12.2.1.1.1", 5, "Gastos financieros", 0.25231, 98.26, 0.3, 1.9, 1.9, 0.001, 0.004, 0.004],
+  ["13", 1, "Bienes y servicios diversos", 3.72905, 109.63, -0.1, 0.8, 1.4, -0.004, 0.029, 0.051],
+  ["13.1", 2, "Cuidado personal", 2.63257, 106.09, -0.5, 0.0, 0.7, -0.012, 0.0, 0.019],
+  ["13.1.1", 3, "Productos para el cuidado personal", 2.28809, 103.33, -0.6, -1.0, 0.0, -0.013, -0.022, 0.0],
+  ["13.1.1.1", 4, "Aparatos no eléctricos para el cuidado personal", 0.13122, 108.52, -2.2, 4.7, 7.3, -0.003, 0.006, 0.009],
+  ["13.1.1.1.1", 5, "Aparatos no eléctricos para el cuidado personal", 0.13122, 108.52, -2.2, 4.7, 7.3, -0.003, 0.006, 0.009],
+  ["13.1.1.2", 4, "Artículos para el cuidado personal", 1.72393, 101.83, 0.3, -1.7, -0.7, 0.004, -0.027, -0.011],
+  ["13.1.1.2.1", 5, "Papel higiénico", 0.42941, 104.32, 3.5, -0.3, -1.8, 0.013, -0.001, -0.007],
+  ["13.1.1.2.2", 5, "Artículos para el cuidado e higiene capilar", 0.28629, 103.34, -0.2, 5.8, 14.7, -0.001, 0.015, 0.035],
+  ["13.1.1.2.3", 5, "Cremas, lociones y bloqueadores", 0.28454, 109.48, 0.6, -0.9, -1.8, 0.002, -0.003, -0.005],
+  ["13.1.1.2.4", 5, "Pañales desechables para bebé", 0.22784, 91.8, -2.0, -7.8, -7.9, -0.004, -0.016, -0.017],
+  ["13.1.1.2.5", 5, "Artículos de higiene bucal", 0.15189, 99.91, -2.5, -8.8, -8.3, -0.003, -0.013, -0.013],
+  ["13.1.1.2.6", 5, "Jabones", 0.13415, 100.84, -2.4, -5.4, -3.1, -0.003, -0.007, -0.004],
+  ["13.1.1.2.7", 5, "Desodorantes y antitranspirantes", 0.1336, 93.41, 0.2, -2.5, 0.2, 0.0, -0.003, 0.0],
+  ["13.1.1.2.8", 5, "Artículos para la contención menstrual", 0.07621, 103.84, -1.0, 1.4, -0.3, -0.001, 0.001, 0.0],
+  ["13.1.1.3", 4, "Artículos cosméticos", 0.43294, 107.74, -3.2, -0.2, 0.5, -0.014, -0.001, 0.002],
+  ["13.1.1.3.1", 5, "Colonias y perfumes", 0.16433, 115.81, -2.3, 4.5, 7.1, -0.004, 0.008, 0.012],
+  ["13.1.1.3.2", 5, "Productos de maquillaje", 0.15534, 93.32, -5.1, -9.6, -12.2, -0.007, -0.014, -0.018],
+  ["13.1.1.3.3", 5, "Tinturas y fijadores", 0.11327, 115.8, -2.5, 5.1, 8.3, -0.003, 0.006, 0.009],
+  ["13.1.2", 3, "Servicios de peluquería y centros de estética", 0.34448, 124.4, 0.1, 6.2, 5.1, 0.0, 0.023, 0.019],
+  ["13.1.2.1", 4, "Servicios de peluquería", 0.20112, 124.41, 0.2, 6.6, 5.6, 0.001, 0.014, 0.012],
+  ["13.1.2.1.1", 5, "Servicios de peluquería", 0.20112, 124.41, 0.2, 6.6, 5.6, 0.001, 0.014, 0.012],
+  ["13.1.2.2", 4, "Servicios en centros de estética", 0.14336, 124.37, 0.0, 5.6, 4.3, 0.0, 0.009, 0.007],
+  ["13.1.2.2.1", 5, "Servicios en centros de estética", 0.14336, 124.37, 0.0, 5.6, 4.3, 0.0, 0.009, 0.007],
+  ["13.2", 2, "Artículos personales", 0.4224, 111.14, 2.4, 0.0, 0.8, 0.01, 0.0, 0.004],
+  ["13.2.1", 3, "Joyas y relojes", 0.19691, 152.34, 0.4, 5.3, 5.1, 0.001, 0.014, 0.013],
+  ["13.2.1.1", 4, "Joyas y relojes", 0.19691, 152.34, 0.4, 5.3, 5.1, 0.001, 0.014, 0.013],
+  ["13.2.1.1.1", 5, "Joyas", 0.14621, 166.29, 0.3, 5.6, 5.9, 0.001, 0.012, 0.012],
+  ["13.2.1.1.2", 5, "Relojes de pulsera", 0.0507, 112.12, 0.8, 4.1, 2.0, 0.0, 0.002, 0.001],
+  ["13.2.2", 3, "Otros artículos personales", 0.22549, 75.16, 6.3, -8.1, -5.9, 0.009, -0.014, -0.01],
+  ["13.2.2.1", 4, "Otros artículos personales", 0.22549, 75.16, 6.3, -8.1, -5.9, 0.009, -0.014, -0.01],
+  ["13.2.2.1.1", 5, "Mochilas, carteras y maletas", 0.2032, 74.97, 6.1, -8.8, -6.8, 0.008, -0.013, -0.01],
+  ["13.2.2.1.2", 5, "Artículos para bebés", 0.02229, 76.89, 8.2, -1.6, 3.0, 0.001, 0.0, 0.0],
+  ["13.3", 2, "Residencias para adultos mayores", 0.15651, 124.26, 0.2, 4.1, 3.9, 0.0, 0.007, 0.007],
+  ["13.3.1", 3, "Residencias para adultos mayores", 0.15651, 124.26, 0.2, 4.1, 3.9, 0.0, 0.007, 0.007],
+  ["13.3.1.1", 4, "Residencias para adultos mayores", 0.15651, 124.26, 0.2, 4.1, 3.9, 0.0, 0.007, 0.007],
+  ["13.3.1.1.1", 5, "Residencias para adultos mayores", 0.15651, 124.26, 0.2, 4.1, 3.9, 0.0, 0.007, 0.007],
+  ["13.4", 2, "Otros servicios", 0.51757, 122.0, -0.3, 3.9, 3.8, -0.002, 0.021, 0.021],
+  ["13.4.1", 3, "Otros servicios", 0.51757, 122.0, -0.3, 3.9, 3.8, -0.002, 0.021, 0.021],
+  ["13.4.1.1", 4, "Otros servicios", 0.51757, 122.0, -0.3, 3.9, 3.8, -0.002, 0.021, 0.021],
+  ["13.4.1.1.1", 5, "Servicios funerarios", 0.40123, 122.45, -0.6, 3.5, 3.5, -0.002, 0.015, 0.015],
+  ["13.4.1.1.2", 5, "Emisión de certificados", 0.07767, 124.46, 0.8, 6.0, 6.0, 0.001, 0.005, 0.005],
+  ["13.4.1.1.3", 5, "Cuotas en centros de padres y apoderados", 0.03867, 112.38, 0.0, 3.7, 3.7, 0.0, 0.001, 0.001]
 ];
 /* ============================ FIN DATOS ============================ */
 
@@ -566,94 +1338,58 @@ document.getElementById('tContrib').textContent='Contribución por división - '
 document.getElementById('sContrib').textContent='Incidencia en pp, '+CFG.mes.toLowerCase();
 document.getElementById('sAcumDiv').textContent='Enero a '+CFG.mes.toLowerCase();
 
-/* Etiquetas de valor dibujadas sobre el gráfico (plugin propio). */
-const vlab={id:'vlab',afterDatasetsDraw(chart,args,opts){
-  if(!opts||!opts.items)return;
-  const ctx=chart.ctx;ctx.save();
-  opts.items.forEach(it=>{
-    const el=chart.getDatasetMeta(it.ds).data[it.i];if(!el)return;
-    ctx.font=`${it.w||700} ${it.size||11}px Aller, sans-serif`;
-    ctx.fillStyle=it.color||'#000';ctx.textAlign=it.align||'left';ctx.textBaseline='middle';
-    ctx.fillText(it.text,el.x+(it.dx||0),el.y+(it.dy||0));
-  });
-  ctx.restore();
-}};
-
+/* Gráficos del tracker en SVG/HTML: texto y líneas nítidos en cualquier pantalla o zoom (sin canvas). */
+const GC={g:'#7BC143',g4:'#E1F1D3',g2:'#B3D88C',sl:'#5D7082',gr:'#BEBEBE',c:'#E07F5C',grid:'#E6E6E6',zero:'#BFBFBF'};
+function legendHTML(items){return items.map(it=>`<span class="lgi"><i style="background:${it.c}"></i>${escH(it.t)}</span>`).join('');}
+function svgCombo(id,o){
+  const el=document.getElementById(id),W=Math.max(260,Math.round(el.clientWidth)),H=o.h||250;
+  const P={l:44,r:o.yR||o.padR?(o.padR||40):14,t:12,b:24},pw=W-P.l-P.r,ph=H-P.t-P.b,n=MESES.length,bw=pw/n;
+  const yL=v=>P.t+ph-(v-o.yL.min)/(o.yL.max-o.yL.min)*ph;
+  const yR=o.yR?(v=>P.t+ph-(v-o.yR.min)/(o.yR.max-o.yR.min)*ph):yL;
+  const cx=i=>P.l+(i+.5)*bw,T=(x,y,s,a,cl,extra)=>`<text x="${x}" y="${y}" text-anchor="${a||'middle'}" dominant-baseline="central" class="${cl||'sx'}"${extra||''}>${escH(s)}</text>`;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${escH(o.title)}">`;
+  for(let v=o.yL.min;v<=o.yL.max+1e-9;v+=o.yL.step){const y=yL(v),z=Math.abs(v)<1e-9;
+    s+=`<line x1="${P.l}" x2="${P.l+pw}" y1="${y}" y2="${y}" stroke="${z?GC.zero:GC.grid}" stroke-width="1"/>`+T(P.l-7,y,o.yL.fmt(v),'end');}
+  if(o.yR)for(let v=o.yR.min;v<=o.yR.max+1e-9;v+=o.yR.step)s+=T(P.l+pw+7,yR(v),o.yR.fmt(v),'start');
+  (o.bars||[]).forEach((b,i)=>{if(b.v==null)return;const y0=yL(0),y=yL(b.v),x=P.l+i*bw+bw*.2,w=bw*.6;
+    s+=`<rect x="${x}" y="${Math.min(y,y0)}" width="${w}" height="${Math.max(Math.abs(y0-y),.5)}" fill="${b.c}"${b.stroke?` stroke="${b.stroke}" stroke-width="1"`:''}><title>${MESES[i]}: ${pct(b.v)}</title></rect>`;});
+  (o.lines||[]).forEach(l=>{const f=l.axis==='R'?yR:yL,pts=l.v.map((v,i)=>v==null?null:[cx(i),f(v)]).filter(Boolean);
+    s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${l.c}" stroke-width="${l.w||2}" stroke-linejoin="round"/>`;
+    l.v.forEach((v,i)=>{if(v==null)return;const x=cx(i),y=f(v),r=l.r||2.6;
+      s+=(l.sq?`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="${l.c}">`:`<circle cx="${x}" cy="${y}" r="${r}" fill="${l.c}">`)+`<title>${MESES[i]}: ${pct(v)}</title>`+(l.sq?'</rect>':'</circle>');});});
+  (o.points||[]).forEach(p=>{const x=cx(p.i),y=yL(p.v);s+=`<circle cx="${x}" cy="${y}" r="${p.r||4.5}" fill="${p.c}"><title>${escH(p.t||'')}: ${pct(p.v)}</title></circle>`;
+    if(p.lab)s+=T(x+(p.dx||0),y+(p.dy||0),p.lab,p.a||'middle','sv',` fill="${p.lc||'#000'}"`);});
+  MESES.forEach((m,i)=>{s+=T(cx(i),P.t+ph+13,m,'middle','sx');});
+  el.innerHTML=s+'</svg>';
+}
 function drawCharts(){
-  if(!window.Chart)return;
-  Chart.register(vlab);
-  const G='#7BC143',G4='#E1F1D3',G2='#B3D88C',SL='#5D7082',GR='#BEBEBE',C='#E07F5C',GRID='#E6E6E6';
-  Chart.defaults.font.family="Aller, sans-serif";
-  Chart.defaults.font.size=11;
-  Chart.defaults.font.weight=300;
-  Chart.defaults.color=SL;
-  Chart.defaults.animation=false;
-  Chart.defaults.devicePixelRatio=Math.max(3,(window.devicePixelRatio||1)*2);
-  const xt={maxRotation:0,minRotation:0,autoSkip:false,font:{size:10}};
-  const tk=d=>({callback:x=>fmt(x,d)+'%'});
-  const grid={color:GRID};
-  const leg={labels:{boxWidth:10,color:'#000',font:{size:10.5,weight:400},sort:(a,b)=>a.datasetIndex-b.datasetIndex}};
-
   // IPC mensual (eje izquierdo) y en 12 meses (eje derecho)
   const mens=MESES.map((m,i)=>i<=L?IPC.mensual[i]:HIST[CFG.anio][i]);
-  new Chart(document.getElementById('cMensual'),{
-    data:{labels:MESES,datasets:[
-      {type:'bar',label:'IPC mensual (eje izquierdo)',data:mens,backgroundColor:mens.map((v,i)=>i>L?G4:(v<0?C:G)),borderColor:mens.map((v,i)=>i>L?G2:'transparent'),borderWidth:1,yAxisID:'y',order:2},
-      {type:'line',label:'IPC en 12 meses (eje derecho)',data:IPC.v12,borderColor:SL,backgroundColor:SL,pointRadius:2.5,borderWidth:1.8,tension:.2,yAxisID:'y1',order:1}
-    ]},
-    options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-      plugins:{legend:leg,tooltip:{callbacks:{label:c=>c.dataset.label+': '+pct(c.parsed.y)}}},
-      scales:{x:{grid:{display:false},ticks:xt},
-        y:{grid,ticks:tk(1),title:{display:true,text:'IPC mensual',font:{size:10}}},
-        y1:{position:'right',min:0,max:6,grid:{display:false},ticks:{...tk(0),stepSize:1},title:{display:true,text:'IPC en 12 meses',font:{size:10}}}}}
-  });
-
-  // IPC acumulado del año + proyecciones de cierre (IPoM y proyección entregada)
-  const nul=MESES.map(()=>null);
-  const pI=nul.slice();pI[11]=CFG.ipom.v;
-  const pM=nul.slice();pM[11]=CFG.proyCierre.v;
-  new Chart(document.getElementById('cAcum'),{
-    type:'line',
-    data:{labels:MESES,datasets:[
-      {label:'Acum. '+CFG.anio,data:IPC.acum,borderColor:G,backgroundColor:G,pointRadius:3,pointStyle:'rect',borderWidth:2,tension:.2},
-      {label:CFG.ipom.lab,data:pI,showLine:false,pointRadius:5,borderColor:C,backgroundColor:C},
-      {label:CFG.proyCierre.lab,data:pM,showLine:false,pointRadius:5,borderColor:SL,backgroundColor:SL}
-    ]},
-    options:{maintainAspectRatio:false,interaction:{mode:'nearest',intersect:true},layout:{padding:{right:6}},
-      plugins:{legend:leg,tooltip:{callbacks:{label:c=>c.dataset.label+': '+pct(c.parsed.y)}},
-        vlab:{items:[
-          {ds:0,i:L,text:pct(IPC.acum[L]),dx:-7,dy:-10,align:'right',color:'#000',size:10.5},
-          {ds:1,i:11,text:pct(CFG.ipom.v),dx:-9,dy:0,align:'right',color:C,size:10.5},
-          {ds:2,i:11,text:pct(CFG.proyCierre.v),dx:-9,dy:0,align:'right',color:SL,size:10.5}
-        ]}},
-      scales:{x:{grid:{display:false},ticks:xt},y:{min:0,max:6,grid,ticks:{...tk(0),stepSize:1}}}}
-  });
-
-  // Contribución por división (mes vigente)
-  const inc=DIVS.map((d,i)=>[d.n,DIV_ULT.inc[i]]).sort((a,b)=>b[1]-a[1]);
-  new Chart(document.getElementById('cContrib'),{
-    type:'bar',
-    data:{labels:inc.map(r=>r[0]),datasets:[{data:inc.map(r=>r[1]),backgroundColor:inc.map(r=>r[1]<0?C:GR),barPercentage:.78,categoryPercentage:.9,borderRadius:1}]},
-    options:{indexAxis:'y',maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmt(c.parsed.x,3)+' pp'}}},
-      scales:{x:{grid,border:{display:false},ticks:{callback:x=>fmt(x,2),font:{size:10.5}}},y:{grid:{display:false},ticks:{color:'#000',font:{size:11,weight:400},padding:6}}}}
-  });
-
-  // Variación acumulada por división, con el valor del IPC acumulado en la barra verde
-  const ac=DIVS.map((d,i)=>[d.n,DIV_ULT.acum[i]]).concat([['IPC acumulado '+CFG.anio,IPC.acum[L]]]).sort((a,b)=>b[1]-a[1]);
-  const iIPC=ac.findIndex(r=>r[0].startsWith('IPC'));
-  new Chart(document.getElementById('cAcumDiv'),{
-    type:'bar',
-    data:{labels:ac.map(r=>r[0]),datasets:[{data:ac.map(r=>r[1]),backgroundColor:ac.map(r=>r[0].startsWith('IPC')?G:(r[1]<0?C:GR)),barPercentage:.78,categoryPercentage:.9,borderRadius:1}]},
-    options:{indexAxis:'y',maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>pct(c.parsed.x)}},
-        vlab:{items:[{ds:0,i:iIPC,text:pct(IPC.acum[L]),dx:6,dy:0,align:'left',color:'#3D6E1A',size:11}]}},
-      scales:{x:{grid,border:{display:false},ticks:{...tk(0),font:{size:10.5}}},y:{grid:{display:false},ticks:{color:'#000',font:{size:11,weight:400},padding:6}}}}
-  });
+  const mn=Math.min(0,Math.floor(Math.min(...mens.filter(v=>v!=null))/0.2)*0.2),mx=Math.max(1.4,Math.ceil(Math.max(...mens.filter(v=>v!=null))/0.2)*0.2);
+  document.getElementById('lgMensual').innerHTML=legendHTML([{t:'IPC mensual (eje izquierdo)',c:GC.g},{t:'IPC en 12 meses (eje derecho)',c:GC.sl}]);
+  svgCombo('cMensual',{title:'IPC mensual y en 12 meses',h:250,
+    yL:{min:+mn.toFixed(1),max:+mx.toFixed(1),step:0.2,fmt:v=>fmt(v,1)+'%'},yR:{min:0,max:6,step:1,fmt:v=>fmt(v,0)+'%'},
+    bars:mens.map((v,i)=>({v,c:i>L?GC.g4:(v<0?GC.c:GC.g),stroke:i>L?GC.g2:null})),
+    lines:[{v:IPC.v12,axis:'R',c:GC.sl,w:2,r:2.6}]});
+  // IPC acumulado + proyecciones de cierre
+  const amax=Math.max(6,Math.ceil(Math.max(CFG.ipom.v,CFG.proyCierre.v,IPC.acum[L])));
+  document.getElementById('lgAcum').innerHTML=legendHTML([{t:'Acum. '+CFG.anio,c:GC.g},{t:CFG.ipom.lab,c:GC.c},{t:CFG.proyCierre.lab,c:GC.sl}]);
+  svgCombo('cAcum',{title:'IPC acumulado',h:250,padR:44,
+    yL:{min:0,max:amax,step:1,fmt:v=>fmt(v,0)+'%'},
+    lines:[{v:IPC.acum,c:GC.g,w:2.2,r:2.8,sq:true}],
+    points:[{i:11,v:CFG.ipom.v,c:GC.c,t:CFG.ipom.lab,lab:pct(CFG.ipom.v),dx:9,a:'start',lc:GC.c},
+            {i:11,v:CFG.proyCierre.v,c:GC.sl,t:CFG.proyCierre.lab,lab:pct(CFG.proyCierre.v),dx:9,a:'start',lc:GC.sl},
+            {i:L,v:IPC.acum[L],c:GC.g,r:0.1,t:'Acum. '+CFG.anio,lab:pct(IPC.acum[L]),dy:-13}]});
+  // Contribución por división (incidencia del mes) y variación acumulada por división
+  const inc=DIVS.map((d,i)=>({n:d.n,v:DIV_ULT.inc[i]})).sort((a,b)=>b.v-a.v).map(r=>({...r,c:r.v<0?GC.c:GC.gr}));
+  hbars('cContrib',inc,3);
+  const ac=DIVS.map((d,i)=>({n:d.n,v:DIV_ULT.acum[i]})).concat([{n:'IPC acumulado '+CFG.anio,v:IPC.acum[L],ipc:true}])
+    .sort((a,b)=>b.v-a.v).map(r=>({...r,c:r.ipc?GC.g:(r.v<0?GC.c:GC.gr)}));
+  hbars('cAcumDiv',ac,1);
 }
-/* Se dibuja solo cuando la fuente Aller (300/400/700) ya está cargada. */
 const AFONTS=['300 11px Aller','400 11px Aller','700 11px Aller'];
 if(document.fonts&&document.fonts.load){Promise.all(AFONTS.map(f=>document.fonts.load(f))).then(drawCharts,drawCharts);}else{drawCharts();}
+let _rz;window.addEventListener('resize',()=>{clearTimeout(_rz);_rz=setTimeout(drawCharts,150);});
 
 /* Resaltado de columna con el cursor (tablas de 12 meses e histórica) */
 document.querySelectorAll('.rt,.hist-table').forEach(tb=>{
@@ -670,7 +1406,137 @@ document.querySelectorAll('.rt,.hist-table').forEach(tb=>{
   tb.addEventListener('mouseleave',clear);
 });
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('updateModal').classList.remove('open');});
+
+/* ---------- 7. Canasta IPC (panel de consulta) ---------- */
+const CAN=(function(){
+  const nodes=CANASTA.map(r=>({code:r[0],lvl:r[1],n:r[2],p:r[3],idx:r[4],vm:r[5],v12:r[6],va:r[7],im:r[8],i12:r[9],ia:r[10],kids:[]}));
+  const by={};nodes.forEach(n=>{by[n.code]=n;n.pa=n.lvl>1?n.code.split('.').slice(0,-1).join('.'):null;n.pw=n.p*n.idx/CAN_IPC.idx;});
+  const roots=[];nodes.forEach((n,i)=>{n.ord=i;(n.pa?by[n.pa].kids:roots).push(n);});
+  nodes.forEach(n=>{n.dv=by[n.code.split('.')[0]].n;});
+  return {nodes,by,roots,prods:nodes.filter(n=>n.lvl===5),open:new Set(),q:'',sort:null,dir:-1,view:'tree'};
+})();
+const CAN_COLS=[ // [clave, encabezado, decimales, grupo]
+  ['p','Ponderación',2,'w'],
+  ['vm','Mensual',1,'v'],['v12','12 meses',1,'v'],['va','Acumulada',1,'v'],
+  ['im','Mensual',3,'a'],['i12','12 meses',3,'a'],['ia','Acumulado',3,'a']];
+const CAN_LV=['','división','grupo','clase','subclase','producto'];
+const canNorm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+function canRender(){
+  if(CAN.view==='prod')return canRenderProd();
+  const C=CAN,q=canNorm(C.q.trim());
+  const hit=n=>q&&canNorm(n.n).includes(q);
+  const keep=new Map();   // nodo -> visible por búsqueda
+  const mark=n=>{let k=hit(n);n.kids.forEach(c=>{if(mark(c))k=true;});keep.set(n,k);return k;};
+  if(q)C.roots.forEach(mark);
+  const sorted=arr=>{const a=arr.slice();if(C.sort){const k=C.sort;a.sort((x,y)=>(x[k]-y[k])*C.dir);}else a.sort((x,y)=>x.ord-y.ord);return a;};
+  let body='',cnt=0;
+  const walk=(arr,forced)=>sorted(arr).forEach(n=>{
+    if(q&&!forced&&!keep.get(n))return;
+    cnt++;
+    const has=n.kids.length>0,childHit=q&&n.kids.some(c=>keep.get(c));
+    const isOpen=C.open.has(n.code)||childHit;
+    const pad=8+(n.lvl-1)*16;
+    body+=`<tr class="l${n.lvl}"><td class="nm" style="padding-left:${pad}px">`+
+      (has?`<button class="can-k" onclick="canToggle('${n.code}')" aria-label="${isOpen?'Cerrar':'Abrir'} ${escH(n.n)}">${isOpen?'▾':'▸'}</button>`:'<span class="can-k x">·</span>')+
+      `${escH(n.n)}<span class="can-lv">${CAN_LV[n.lvl]}</span></td>`+
+      CAN_COLS.map(([k,,d,g])=>`<td class="${g==='a'?'ap':''}${n[k]<0?' neg':''}">${fmt(n[k],d)}</td>`).join('')+`</tr>`;
+    if(has&&isOpen)walk(n.kids,forced||(q&&hit(n)));
+  });
+  walk(C.roots,false);
+  const s=k=>C.roots.reduce((a,n)=>a+n[k],0);
+  const head=canHead(false);
+  const tot=`<tr class="tot"><td class="nm" style="padding-left:24px">IPC general</td><td>${fmt(s('p'),2)}</td>`+
+    `<td>${fmt(CAN_IPC.vm,1)}</td><td>${fmt(CAN_IPC.v12,1)}</td><td>${fmt(CAN_IPC.va,1)}</td>`+
+    `<td class="ap">${fmt(s('im'),3)}</td><td class="ap">${fmt(s('i12'),3)}</td><td class="ap">${fmt(s('ia'),3)}</td></tr>`;
+  document.getElementById('canT').innerHTML=head+'<tbody>'+(cnt?body:`<tr><td colspan="9" class="can-empty">No hay ítems que coincidan con “${escH(C.q)}”.</td></tr>`)+tot+'</tbody>';
+  canNote();
+}
+function canHead(withDiv){
+  const C=CAN;
+  return `<colgroup><col class="c-n">${withDiv?'<col class="c-d">':''}${CAN_COLS.map(()=>'<col class="c-v">').join('')}</colgroup>`+
+    `<thead><tr class="g"><th${withDiv?' colspan="2"':''}></th><th class="gp">Peso (%)</th><th colspan="3">Variación del precio (%)</th><th colspan="3" class="gp">Aporte al IPC (pp)</th></tr>`+
+    `<tr class="h"><th class="nm" onclick="canSort(null)">${withDiv?'Producto':'Ítem'}${C.sort?'':' <span class="ar">▾</span>'}</th>${withDiv?'<th class="dvh">División</th>':''}`+
+    CAN_COLS.map(([k,h])=>`<th onclick="canSort('${k}')" title="Ordenar">${h}${C.sort===k?` <span class="ar">${C.dir<0?'▼':'▲'}</span>`:''}</th>`).join('')+`</tr></thead>`;
+}
+function canRenderProd(){
+  const C=CAN,q=canNorm(C.q.trim());
+  let a=C.prods.filter(n=>!q||canNorm(n.n).includes(q)||canNorm(n.dv).includes(q));
+  a=a.slice().sort(C.sort?((x,y)=>(x[C.sort]-y[C.sort])*C.dir):((x,y)=>x.ord-y.ord));
+  const s=k=>C.prods.reduce((t,n)=>t+n[k],0);
+  const body=a.map(n=>`<tr class="l5"><td class="nm" style="padding-left:12px">${escH(n.n)}</td><td class="dv">${escH(n.dv)}</td>`+
+    CAN_COLS.map(([k,,d,g])=>`<td class="${g==='a'?'ap':''}${n[k]<0?' neg':''}">${fmt(n[k],d)}</td>`).join('')+`</tr>`).join('');
+  const tot=`<tr class="tot"><td class="nm" style="padding-left:12px">IPC general</td><td class="dv">${C.prods.length} productos</td><td>${fmt(s('p'),2)}</td>`+
+    `<td>${fmt(CAN_IPC.vm,1)}</td><td>${fmt(CAN_IPC.v12,1)}</td><td>${fmt(CAN_IPC.va,1)}</td>`+
+    `<td class="ap">${fmt(s('im'),3)}</td><td class="ap">${fmt(s('i12'),3)}</td><td class="ap">${fmt(s('ia'),3)}</td></tr>`;
+  document.getElementById('canT').innerHTML=canHead(true)+'<tbody>'+(a.length?body:`<tr><td colspan="10" class="can-empty">No hay productos que coincidan con “${escH(C.q)}”.</td></tr>`)+tot+'</tbody>';
+  canNote();
+}
+function canNote(){}
+function canView(v){CAN.view=v;document.querySelector('.can-box').classList.toggle('vp',v==='prod');
+  document.getElementById('canVp').classList.toggle('on',v==='prod');document.getElementById('canVt').classList.toggle('on',v==='tree');canRender();}
+function canToggle(code){const o=CAN.open;o.has(code)?o.delete(code):o.add(code);canRender();}
+function canExpandAll(on){CAN.open=new Set(on?CAN.nodes.filter(n=>n.kids.length).map(n=>n.code):[]);canRender();}
+function canSearch(v){CAN.q=v;canRender();}
+function canSort(k){if(k===null){CAN.sort=null;}else if(CAN.sort===k){CAN.dir=-CAN.dir;}else{CAN.sort=k;CAN.dir=-1;}canRender();}
+
+/* Simulador: una fila por división; efecto = ponderación (boletín INE) × variación supuesta */
+function simBuild(){
+  let h='<thead><tr><th>División</th><th>Ponderación (%)</th><th>Variación supuesta (%)</th><th>Efecto en el IPC (pp)</th></tr></thead><tbody>';
+  CAN.roots.forEach((n,k)=>{h+=`<tr><td>${escH(n.n)}</td><td>${fmt(n.p,2)}</td><td class="in"><input type="number" step="0.1" placeholder="0,0" data-k="${k}" oninput="simCalc()" aria-label="Variación supuesta de ${escH(n.n)}"></td><td class="ef" id="simE${k}">–</td></tr>`;});
+  h+='<tr class="tot"><td>IPC total del próximo mes</td><td>100,00</td><td></td><td id="simTot">0,000</td></tr></tbody>';
+  document.getElementById('simT').innerHTML=h;
+}
+function simCalc(){
+  let tot=0;
+  document.querySelectorAll('#simT input').forEach(inp=>{
+    const k=+inp.dataset.k,v=parseFloat(String(inp.value).replace(',','.')),c=document.getElementById('simE'+k);
+    if(isNaN(v)){c.textContent='–';c.classList.remove('neg');return;}
+    const e=CAN.roots[k].p*v/100;tot+=e;c.textContent=fmt(e,3);c.classList.toggle('neg',e<0);
+  });
+  const T=document.getElementById('simTot');T.textContent=fmt(tot,3)+' pp';T.classList.toggle('neg',tot<0);
+}
+function simClear(){document.querySelectorAll('#simT input').forEach(i=>i.value='');simCalc();}
+
+/* Gráficos de la canasta: por división, mismo orden en los cuatro para poder comparar */
+let canChartsDone=false;
+function niceStep(r){const raw=r/5,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;}
+function hbars(id,rows,d){
+  const vals=rows.map(r=>r.v),lo0=Math.min(0,...vals),hi0=Math.max(0,...vals),span=(hi0-lo0)||1;
+  const step=niceStep(span),lo=lo0<0?Math.floor((lo0-span*0.09)/step)*step:0,hi=Math.ceil((hi0+span*0.16)/step)*step;
+  const X=v=>(v-lo)/(hi-lo)*100,z=X(0);
+  const ticks=[];for(let v=lo;v<=hi+step/1e6;v+=step)ticks.push(+v.toFixed(6));
+  const grid=ticks.map(v=>v===0?'':`<div class="hg" style="left:${X(v)}%"></div>`).join('')+`<div class="hz" style="left:${z}%"></div>`;
+  let h='';
+  rows.forEach(r=>{
+    const a=X(Math.min(0,r.v)),w=Math.abs(X(r.v)-z),neg=r.v<0;
+    const lab=neg?`<span class="hv" style="right:${100-a}%;padding-right:4px">${fmt(r.v,d)}</span>`:`<span class="hv" style="left:${a+w}%;padding-left:4px">${fmt(r.v,d)}</span>`;
+    h+=`<div class="hn${r.ipc?' ipc':''}" title="${escH(r.n)}">${escH(r.n)}</div><div class="ht">${grid}<div class="hbar" style="left:${a}%;width:${w}%;background:${r.c}"></div>${lab}</div>`;
+  });
+  h+=`<div></div><div class="hax">${ticks.map(v=>`<span style="left:${X(v)}%">${fmt(v,d===3?2:1)}</span>`).join('')}</div>`;
+  document.getElementById(id).innerHTML=h;
+}
+function canCharts(){
+  if(canChartsDone)return;canChartsDone=true;
+  const G='#7BC143',GR='#BEBEBE',C='#E07F5C';
+  const rows=(k,ipcV)=>CAN.roots.map(n=>({n:n.n,v:n[k],c:n[k]<0?C:GR})).concat(ipcV==null?[]:[{n:'IPC general',v:ipcV,c:G,ipc:true}]);
+  hbars('cgVm',rows('vm',CAN_IPC.vm),1); hbars('cgVa',rows('va',CAN_IPC.va),1);
+  hbars('cgIm',rows('im',null),3); hbars('cgIa',rows('ia',null),3);
+  const s=k=>CAN.roots.reduce((a,n)=>a+n[k],0);
+  document.getElementById('cgImT').textContent='Mensual (pp) · suman '+fmt(s('im'),2)+' ≈ IPC '+pct(CAN_IPC.vm);
+  const per='enero a '+CAN_IPC.mes.split(' ')[0].toLowerCase();
+  document.getElementById('cgVaT').textContent='Acumulado del año (%) · '+per;
+  document.getElementById('cgIaT').textContent='Acumulado del año (pp) · '+per+' · suman '+fmt(s('ia'),2)+' ≈ IPC '+pct(CAN_IPC.va);
+}
+(function(){
+  document.getElementById('canSub').textContent='Datos a '+CAN_IPC.mes.toLowerCase()+' · Fuente: INE.';
+  document.getElementById('divSub').textContent='Datos a '+CAN_IPC.mes.toLowerCase()+' · Fuente: INE.';
+  canRender();simBuild();
+})();
+function canOpen(){document.getElementById('canModal').classList.add('open');}
+function divOpen(){document.getElementById('divModal').classList.add('open');requestAnimationFrame(canCharts);}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('updateModal').classList.remove('open');document.getElementById('canModal').classList.remove('open');document.getElementById('divModal').classList.remove('open');}});
 
 /* ============================================================
    EXPORTACIÓN PDF — formato horizontal MFO (PPT 16:9: 960 × 540 px = 720 × 405 pt).
