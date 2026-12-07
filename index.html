@@ -1203,7 +1203,7 @@ const CANASTA=[
 
 /* ---------- utilidades ---------- */
 const L=IPC.mensual.length-1;                 // índice del último mes publicado
-const fmt=(v,d=1)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmt=(v,d=1)=>(Math.abs(v)<0.5*Math.pow(10,-d)?0:v).toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(v,d=1)=>fmt(v,d)+'%';              // sin signo "+" en positivos
 const escH=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const arrow=v=>v>0?'<span class="aru">▲</span>':v<0?'<span class="ard">▼</span>':'<span class="arf">–</span>';
@@ -1503,7 +1503,7 @@ function simClear(){document.querySelectorAll('#simT input').forEach(i=>i.value=
 /* Gráficos de la canasta: por división, mismo orden en los cuatro para poder comparar */
 let canChartsDone=false;
 function niceStep(r){const raw=r/5,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;}
-function hbars(id,rows,d){
+function hbars(id,rows,d,mt){
   const vals=rows.map(r=>r.v),lo0=Math.min(0,...vals),hi0=Math.max(0,...vals),span=(hi0-lo0)||1;
   const step=niceStep(span),lo=lo0<0?Math.floor((lo0-span*0.09)/step)*step:0,hi=Math.ceil((hi0+span*0.16)/step)*step;
   const X=v=>(v-lo)/(hi-lo)*100,z=X(0);
@@ -1512,18 +1512,19 @@ function hbars(id,rows,d){
   let h='';
   rows.forEach(r=>{
     const a=X(Math.min(0,r.v)),w=Math.abs(X(r.v)-z),neg=r.v<0;
-    const lab=neg?`<span class="hv" style="right:${100-a}%;padding-right:4px">${fmt(r.v,d)}</span>`:`<span class="hv" style="left:${a+w}%;padding-left:4px">${fmt(r.v,d)}</span>`;
+    const inR=neg&&(a<25||Math.abs(r.v)<0.5*Math.pow(10,-d));
+    const lab=inR?`<span class="hv" style="left:${z}%;padding-left:4px">${fmt(r.v,d)}</span>`:neg?`<span class="hv" style="right:${100-a}%;padding-right:4px">${fmt(r.v,d)}</span>`:`<span class="hv" style="left:${a+w}%;padding-left:4px">${fmt(r.v,d)}</span>`;
     h+=`<div class="hn${r.ipc?' ipc':''}" title="${escH(r.n)}">${escH(r.n)}</div><div class="ht">${grid}<div class="hbar" style="left:${a}%;width:${w}%;background:${r.c}"></div>${lab}</div>`;
   });
-  h+=`<div></div><div class="hax">${ticks.map(v=>`<span style="left:${X(v)}%">${fmt(v,d===3?2:1)}</span>`).join('')}</div>`;
+  h+=`<div></div><div class="hax">${ticks.map(v=>{const k=mt&&ticks.length>mt?Math.ceil(ticks.length/mt):1;return Math.round(v/step)%k?'':`<span style="left:${X(v)}%">${fmt(v,d===3?2:d===2?2:1)}</span>`;}).join('')}</div>`;
   document.getElementById(id).innerHTML=h;
 }
 function canCharts(){
   if(canChartsDone)return;canChartsDone=true;
   const G='#7BC143',GR='#BEBEBE',C='#E07F5C';
   const rows=(k,ipcV)=>CAN.roots.map(n=>({n:n.n,v:n[k],c:n[k]<0?C:GR})).concat(ipcV==null?[]:[{n:'IPC general',v:ipcV,c:G,ipc:true}]);
-  hbars('cgVm',rows('vm',CAN_IPC.vm),1); hbars('cgVa',rows('va',CAN_IPC.va),1);
-  hbars('cgIm',rows('im',null),3); hbars('cgIa',rows('ia',null),3);
+  hbars('cgVm',rows('vm',CAN_IPC.vm),1,5); hbars('cgVa',rows('va',CAN_IPC.va),1,5);
+  hbars('cgIm',rows('im',null),2,4); hbars('cgIa',rows('ia',null),2,4);
   const s=k=>CAN.roots.reduce((a,n)=>a+n[k],0);
   document.getElementById('cgImT').textContent='Mensual (pp) · suman '+fmt(s('im'),1)+' pp = IPC '+pct(CAN_IPC.vm);
   const per='enero a '+CAN_IPC.mes.split(' ')[0].toLowerCase();
