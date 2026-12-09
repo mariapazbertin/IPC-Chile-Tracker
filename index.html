@@ -372,7 +372,7 @@
         <div class="pair"><div class="ch-t" id="tContrib">Contribución por división</div><div class="ch-s" id="sContrib"></div><div class="hb" id="cContrib"></div></div>
         <div class="pair"><div class="ch-t">Variación acumulada por división</div><div class="ch-s" id="sAcumDiv"></div><div class="hb" id="cAcumDiv"></div></div>
       </div>
-      <div class="ch-foot"><div class="cnote">Fuente: INE, RiskAmerica.</div><button class="btn-pdf" onclick="divOpen()"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15h4M7 11h8M7 7h11"/></svg>Ver variación y aporte por división</button></div>
+      <div class="ch-foot"><div class="cnote">Fuente: INE, RiskAmerica.</div><button class="btn-pdf" onclick="divOpen()"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15h4M7 11h8M7 7h11"/></svg>Ver variación y contribución por división</button></div>
     </div>
 
     <!-- 6. Divisiones y productos (texto del boletín INE, página 2) -->
@@ -417,18 +417,23 @@
   <div class="modal-overlay" id="divModal" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="modal-box can-box">
       <button class="modal-close" onclick="document.getElementById('divModal').classList.remove('open')">✕</button>
-      <div class="modal-title">Variación y aporte por división</div>
+      <div class="modal-title">Variación y contribución por división</div>
       <div class="modal-sub" id="divSub"></div>
+      <div class="can-tools"><div class="can-seg"><button id="cgBtV" class="on" onclick="cgView('v')">Variación</button><button id="cgBtI" onclick="cgView('i')">Contribución</button></div></div>
       <div class="cg">
+        <div id="cgBlkV">
         <div class="cg-row">Variación del precio de cada división <span>(cuánto subió su precio, sin ponderar)</span></div>
         <div class="cg-g">
           <div><div class="ch-t">Mensual (%)</div><div class="hb" id="cgVm"></div></div>
           <div><div class="ch-t" id="cgVaT">Acumulado del año (%)</div><div class="hb" id="cgVa"></div></div>
         </div>
-        <div class="cg-row">Aporte de cada división al IPC <span>(variación × su peso en la canasta; suma el IPC)</span></div>
+        </div>
+        <div id="cgBlkI" style="display:none">
+        <div class="cg-row">Contribución de cada división al IPC <span>(variación × su peso en la canasta; suma el IPC)</span></div>
         <div class="cg-g">
           <div><div class="ch-t" id="cgImT">Mensual (pp)</div><div class="hb" id="cgIm"></div></div>
           <div><div class="ch-t" id="cgIaT">Acumulado del año (pp)</div><div class="hb" id="cgIa"></div></div>
+        </div>
         </div>
       </div>
 
@@ -1537,7 +1542,9 @@ function canCharts(){
   canRender();simBuild();
 })();
 function canOpen(){document.getElementById('canModal').classList.add('open');}
-function divOpen(){document.getElementById('divModal').classList.add('open');requestAnimationFrame(canCharts);}
+function cgView(v){document.getElementById('cgBlkV').style.display=v==='v'?'':'none';document.getElementById('cgBlkI').style.display=v==='i'?'':'none';
+  document.getElementById('cgBtV').classList.toggle('on',v==='v');document.getElementById('cgBtI').classList.toggle('on',v==='i');}
+function divOpen(){cgView('v');document.getElementById('divModal').classList.add('open');requestAnimationFrame(canCharts);}
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('updateModal').classList.remove('open');document.getElementById('canModal').classList.remove('open');document.getElementById('divModal').classList.remove('open');}});
 
