@@ -120,7 +120,8 @@
 .charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 20px}
 .charts>div{min-width:0}
 .charts>.wide{grid-column:1/-1}
-.charts>.pair{margin-top:22px}
+.charts>.pair{margin-top:6px}
+.charts>.dv-tog{grid-column:1/-1;margin-top:22px}
 .sv{width:100%;min-height:250px}
 .sv svg{display:block;overflow:visible}
 .sv text{font-size:10.5px;font-weight:400}
@@ -369,10 +370,13 @@
       <div class="charts">
         <div><div class="ch-t">IPC mensual y en 12 meses</div><div class="ch-s" id="sMensual"></div><div class="lg" id="lgMensual"></div><div class="sv" id="cMensual"></div></div>
         <div><div class="ch-t">IPC acumulado</div><div class="ch-s" id="sAcum"></div><div class="lg" id="lgAcum"></div><div class="sv" id="cAcum"></div></div>
-        <div class="pair"><div class="ch-t" id="tContrib">Contribución por división</div><div class="ch-s" id="sContrib"></div><div class="hb" id="cContrib"></div></div>
-        <div class="pair"><div class="ch-t">Variación acumulada por división</div><div class="ch-s" id="sAcumDiv"></div><div class="hb" id="cAcumDiv"></div></div>
+        <div class="dv-tog"><div class="can-seg"><button id="dvBtV" class="on" onclick="dvView('v')">Variación</button><button id="dvBtI" onclick="dvView('i')">Contribución</button></div></div>
+        <div class="pair dvV"><div class="ch-t" id="tVarM">Variación mensual por división</div><div class="ch-s" id="sVarM"></div><div class="hb" id="cVarM"></div></div>
+        <div class="pair dvV"><div class="ch-t">Variación acumulada por división</div><div class="ch-s" id="sAcumDiv"></div><div class="hb" id="cAcumDiv"></div></div>
+        <div class="pair dvI" style="display:none"><div class="ch-t" id="tContrib">Contribución por división</div><div class="ch-s" id="sContrib"></div><div class="hb" id="cContrib"></div></div>
+        <div class="pair dvI" style="display:none"><div class="ch-t">Contribución acumulada por división</div><div class="ch-s" id="sContribA"></div><div class="hb" id="cContribA"></div></div>
       </div>
-      <div class="ch-foot"><div class="cnote">Fuente: INE, RiskAmerica.</div><button class="btn-pdf" onclick="divOpen()"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15h4M7 11h8M7 7h11"/></svg>Ver variación y contribución por división</button></div>
+      <div class="ch-foot"><div class="cnote">Fuente: INE, RiskAmerica.</div></div>
     </div>
 
     <!-- 6. Divisiones y productos (texto del boletín INE, página 2) -->
@@ -1341,9 +1345,14 @@ const projTxt=()=>L>=11?'Año completo publicado.':'Barras claras: proyección R
 const MESES_L=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 document.getElementById('sMensual').textContent=projTxt();
 document.getElementById('sAcum').textContent='Puntos en Dic: proyecciones de cierre '+CFG.anio+'.';
-document.getElementById('tContrib').textContent='Contribución por división - '+mesNom.toLowerCase();
+document.getElementById('tContrib').textContent='Contribución mensual por división - '+mesNom.toLowerCase();
 document.getElementById('sContrib').textContent='Incidencia en pp, '+CFG.mes.toLowerCase();
-document.getElementById('sAcumDiv').textContent='Enero a '+CFG.mes.toLowerCase();
+document.getElementById('sAcumDiv').textContent='Variación en %, enero a '+CFG.mes.toLowerCase();
+document.getElementById('tVarM').textContent='Variación mensual por división - '+mesNom.toLowerCase();
+document.getElementById('sVarM').textContent='Variación en %, '+CFG.mes.toLowerCase();
+document.getElementById('sContribA').textContent='Incidencia en pp, enero a '+CFG.mes.toLowerCase();
+function dvView(v){document.querySelectorAll('.dvV').forEach(e=>e.style.display=v==='v'?'':'none');document.querySelectorAll('.dvI').forEach(e=>e.style.display=v==='i'?'':'none');
+  document.getElementById('dvBtV').classList.toggle('on',v==='v');document.getElementById('dvBtI').classList.toggle('on',v==='i');}
 
 /* Gráficos del tracker en SVG/HTML: texto y líneas nítidos en cualquier pantalla o zoom (sin canvas). */
 const GC={g:'#7BC143',g4:'#E1F1D3',g2:'#B3D88C',sl:'#5D7082',gr:'#BEBEBE',c:'#E07F5C',grid:'#E6E6E6',zero:'#BFBFBF'};
@@ -1389,7 +1398,11 @@ function drawCharts(){
             {i:L,v:IPC.acum[L],c:GC.g,r:0.1,t:'Acum. '+CFG.anio,lab:pct(IPC.acum[L]),dy:-13}]});
   // Contribución por división (incidencia del mes) y variación acumulada por división
   const inc=DIVS.map((d,i)=>({n:d.n,v:DIV_ULT.inc[i]})).sort((a,b)=>b.v-a.v).map(r=>({...r,c:r.v<0?GC.c:GC.gr}));
-  hbars('cContrib',inc,3);
+  hbars('cContrib',inc,2);
+  const vm=DIVS.map(d=>({n:d.n,v:d.m[d.m.length-1]})).concat([{n:'IPC general',v:IPC.mensual[L],ipc:true}])
+    .sort((a,b)=>b.v-a.v).map(r=>({...r,c:r.ipc?GC.g:(r.v<0?GC.c:GC.gr)}));
+  hbars('cVarM',vm,1);
+  try{const ia=CAN.roots.map(n=>({n:n.n,v:n.ia})).sort((a,b)=>b.v-a.v).map(r=>({...r,c:r.v<0?GC.c:GC.gr}));hbars('cContribA',ia,2);}catch(e){}
   const ac=DIVS.map((d,i)=>({n:d.n,v:DIV_ULT.acum[i]})).concat([{n:'IPC acumulado '+CFG.anio,v:IPC.acum[L],ipc:true}])
     .sort((a,b)=>b.v-a.v).map(r=>({...r,c:r.ipc?GC.g:(r.v<0?GC.c:GC.gr)}));
   hbars('cAcumDiv',ac,1);
@@ -1425,7 +1438,7 @@ const CAN=(function(){
 const CAN_COLS=[ // [clave, encabezado, decimales, grupo]
   ['p','Ponderación',2,'w'],
   ['vm','Mensual',1,'v'],['v12','12 meses',1,'v'],['va','Acumulada',1,'v'],
-  ['im','Mensual',3,'a'],['i12','12 meses',3,'a'],['ia','Acumulado',3,'a']];
+  ['im','Mensual',2,'a'],['i12','12 meses',2,'a'],['ia','Acumulado',2,'a']];
 const CAN_LV=['','división','grupo','clase','subclase','producto'];
 const canNorm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 
@@ -1499,9 +1512,9 @@ function simCalc(){
   document.querySelectorAll('#simT input').forEach(inp=>{
     const k=+inp.dataset.k,v=parseFloat(String(inp.value).replace(',','.')),c=document.getElementById('simE'+k);
     if(isNaN(v)){c.textContent='–';c.classList.remove('neg');return;}
-    const e=CAN.roots[k].p*v/100;tot+=e;c.textContent=fmt(e,3);c.classList.toggle('neg',e<0);
+    const e=CAN.roots[k].p*v/100;tot+=e;c.textContent=fmt(e,2);c.classList.toggle('neg',e<0);
   });
-  const T=document.getElementById('simTot');T.textContent=fmt(tot,3)+' pp';T.classList.toggle('neg',tot<0);
+  const T=document.getElementById('simTot');T.textContent=fmt(tot,2)+' pp';T.classList.toggle('neg',tot<0);
 }
 function simClear(){document.querySelectorAll('#simT input').forEach(i=>i.value='');simCalc();}
 
